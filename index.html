@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Omkar Solat — AI/ML Engineer in the Making</title>
+  <meta name="description" content="Portfolio of Omkar Solat — B.Tech CSE (AI/ML) student building machine-learning systems, computer-vision apps, ROS 2 robotics and open-source AI tools." />
+  <meta property="og:title" content="Omkar Solat — AI/ML Engineer in the Making" />
+  <meta property="og:description" content="ML systems · Computer Vision · ROS 2 Robotics · Open Source. Projects, experience and skills." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://omkarsolat-17.github.io/portfolio/" />
+  <meta property="og:image" content="https://omkarsolat-17.github.io/portfolio/assets/og-banner.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Omkar Solat — AI/ML Engineer in the Making" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Omkar Solat — AI/ML Engineer in the Making" />
+  <meta name="twitter:description" content="ML systems · Computer Vision · ROS 2 Robotics · Open Source. Projects, experience and skills." />
+  <meta name="twitter:image" content="https://omkarsolat-17.github.io/portfolio/assets/og-banner.png" />
+  <link rel="canonical" href="https://omkarsolat-17.github.io/portfolio/" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2322d3ee'/%3E%3Cstop offset='.5' stop-color='%238b5cf6'/%3E%3Cstop offset='1' stop-color='%23ec4899'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='%23070b18'/%3E%3Ctext x='32' y='42' font-family='monospace' font-size='26' font-weight='700' fill='url(%23g)' text-anchor='middle'%3EOS%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="style.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Omkar Solat",
+    "jobTitle": "AI/ML Engineer (student)",
+    "url": "https://omkarsolat-17.github.io/portfolio/",
+    "email": "mailto:omkarsolat2007@gmail.com",
+    "sameAs": [
+      "https://github.com/OmkarSolat-17",
+      "https://www.linkedin.com/in/omkar-solat-os17",
+      "https://leetcode.com/u/omkarsolat_17/"
+    ]
+  }
+  </script>
+</head>
+<body>
+
+  <!-- ============ PRELOADER ============ -->
+  <div id="preloader" aria-hidden="true">
+    <div class="pre-logo">OS<span class="pre-dot">.</span></div>
+    <div class="pre-bar"><span></span></div>
+    <div class="pre-label">initializing neural portfolio…</div>
+  </div>
+
+  <!-- ============ AMBIENT BACKGROUND ============ -->
+  <div class="aurora" aria-hidden="true">
+    <div class="blob b1"></div>
+    <div class="blob b2"></div>
+    <div class="blob b3"></div>
+    <div class="blob b4"></div>
+  </div>
+  <div class="grid-overlay" aria-hidden="true"></div>
+  <div id="cursorDot" class="cursor-dot" aria-hidden="true"></div>
+  <div id="cursorRing" class="cursor-ring" aria-hidden="true"><span class="ring-core"></span></div>
+  <div id="progressBar" class="progress-bar" aria-hidden="true"></div>
+
+  <!-- ============ NAVBAR ============ -->
+  <header id="navbar" class="navbar">
+    <div class="nav-container">
+      <a href="#home" class="logo" aria-label="Home">OS<span>.</span></a>
+      <nav class="nav-menu" id="navMenu" aria-label="Main navigation">
+        <ul>
+          <li><a href="#about" class="nav-link" data-section="about">About</a></li>
+          <li><a href="#experience" class="nav-link" data-section="experience">Experience</a></li>
+          <li><a href="#skills" class="nav-link" data-section="skills">Skills</a></li>
+          <li><a href="#projects" class="nav-link" data-section="projects">Projects</a></li>
+          <li><a href="#journey" class="nav-link" data-section="journey">Journey</a></li>
+          <li><a href="#writing" class="nav-link" data-section="writing">Writing</a></li>
+          <li><a href="#certifications" class="nav-link" data-section="certifications">Certs</a></li>
+          <li><a href="#contact" class="nav-link" data-section="contact">Contact</a></li>
+        </ul>
+        <a href="https://omkarsolat-17.github.io/portfolio/assets/Omkar_Solat_Resume.pdf" target="_blank" rel="noopener" class="nav-cta">Résumé ↗</a>
+      </nav>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ HERO ============ -->
+    <section id="home" class="hero">
+      <canvas id="net" aria-hidden="true"></canvas>
+      <div class="hero-wrap">
+        <div class="hero-grid">
+
+          <div class="hero-copy">
+            <div class="hero-badge reveal" style="--d:.05s">
+              <span class="pulse-dot"></span> open to internships · collaborations · open source
+            </div>
+            <h1 class="hero-name reveal" style="--d:.15s">
+              Omkar <span class="grad-text">Solat</span>
+            </h1>
+            <div class="hero-typing reveal" style="--d:.25s">
+              <span class="typing-prefix">I build</span>
+              <span id="typed"></span><span class="caret" aria-hidden="true"></span>
+            </div>
+            <p class="hero-sub reveal" style="--d:.35s">
+              B.Tech CSE (AI/ML) student turning ideas into intelligent, deployable systems —
+              from YOLO-powered rovers to recommendation engines and open-source AI.
+            </p>
+            <div class="hero-cta reveal" style="--d:.45s">
+              <a href="#projects" class="btn btn-primary">View My Work</a>
+              <a href="https://omkarsolat-17.github.io/portfolio/assets/Omkar_Solat_Resume.pdf" target="_blank" rel="noopener" class="btn btn-ghost">Résumé ↗</a>
+            </div>
+            <div class="hero-socials reveal" style="--d:.55s">
+              <a href="https://github.com/OmkarSolat-17" target="_blank" rel="noopener" aria-label="GitHub" class="soc">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.35.78 1.04.78 2.1v3.12c0 .3.21.66.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+              </a>
+              <a href="https://www.linkedin.com/in/omkar-solat-os17" target="_blank" rel="noopener" aria-label="LinkedIn" class="soc">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"/></svg>
+              </a>
+              <a href="https://leetcode.com/u/omkarsolat_17/" target="_blank" rel="noopener" aria-label="LeetCode" class="soc">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M13.5 3 7 9.5a3.5 3.5 0 0 0 0 5l6.5 6.5"/><path d="M10.5 12H21"/><path d="M17.5 8.5 21 12l-3.5 3.5"/></svg>
+              </a>
+              <a href="mailto:omkarsolat2007@gmail.com" aria-label="Email" class="soc">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+              </a>
+            </div>
+            <div class="hero-loc reveal" style="--d:.62s">📍 Dadra, DNH &amp; DD, India · working worldwide</div>
+          </div>
+
+          <div class="hero-visual reveal-zoom reveal" style="--d:.3s">
+            <div class="orbit-stage" id="orbitStage">
+              <div class="orbit-halo" aria-hidden="true"></div>
+              <div class="orbit-ring r1" aria-hidden="true"></div>
+              <div class="orbit-ring r2" aria-hidden="true"></div>
+
+              <div class="avatar-pos">
+                <div class="avatar-frame" id="avatarTilt">
+                  <span class="avatar-initials" aria-hidden="true">OS</span>
+                  <img src="https://omkarsolat-17.github.io/portfolio/assets/profile.jpg"
+                       alt="Omkar Solat"
+                       loading="lazy"
+                       onerror="if(!this.dataset.f){this.dataset.f=1;this.src='https://avatars.githubusercontent.com/u/252471077?v=4';}else{this.style.display='none';}" />
+                </div>
+              </div>
+
+              <!-- draggable skill chips: data-speed = seconds per orbit, data-dir = 1/-1, data-size = start radius fraction -->
+              <span class="orb-chip" data-speed="14" data-dir="1"  data-size="0.95">🐍 Python</span>
+              <span class="orb-chip" data-speed="18" data-dir="-1" data-size="0.60">🤖 ROS 2</span>
+              <span class="orb-chip" data-speed="16" data-dir="1"  data-size="0.78">👁️ YOLO</span>
+              <span class="orb-chip" data-speed="20" data-dir="-1" data-size="0.88">🎥 OpenCV</span>
+              <span class="orb-chip" data-speed="15" data-dir="-1" data-size="0.55">🔥 PyTorch</span>
+              <span class="orb-chip" data-speed="22" data-dir="1"  data-size="0.70">🧠 TensorFlow</span>
+              <span class="orb-chip" data-speed="19" data-dir="1"  data-size="0.92">🐳 Docker</span>
+              <span class="orb-chip" data-speed="17" data-dir="-1" data-size="0.58">⚛️ Next.js</span>
+              <span class="orb-chip" data-speed="21" data-dir="1"  data-size="0.82">📈 scikit-learn</span>
+              <span class="orb-chip" data-speed="13" data-dir="-1" data-size="0.74">🌱 Git</span>
+              <span class="orb-chip" data-speed="23" data-dir="1"  data-size="0.64">🗄️ SQL</span>
+              <span class="orb-chip" data-speed="16" data-dir="-1" data-size="0.86">✨ GenAI</span>
+
+              <a class="float-badge fb1" href="https://github.com/OmkarSolat-17/trishul-ugv-integrated" target="_blank" rel="noopener">
+                🏆 36-hr National Hackathon
+              </a>
+              <a class="float-badge fb2" href="https://github.com/OmkarSolat-17" target="_blank" rel="noopener">
+                🦈 2× Pull Shark · 20+ PRs
+              </a>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="hero-stats reveal" style="--d:.65s">
+          <div class="stat">
+            <div class="stat-num" data-count="10" data-suffix="+">0</div>
+            <div class="stat-label">Projects built</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num" data-count="20" data-suffix="+">0</div>
+            <div class="stat-label">Open-source PRs merged</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num" data-count="2455" data-format="k" data-decimals="1" data-suffix="+">0</div>
+            <div class="stat-label">Automated tests on Vaani</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num" data-count="36" data-suffix=" hr">0</div>
+            <div class="stat-label">National hackathon — Trishul UGV</div>
+          </div>
+        </div>
+      </div>
+
+      <a href="#about" class="scroll-hint" aria-label="Scroll down">
+        <span class="mouse"><span class="wheel"></span></span>
+        <span class="scroll-word">scroll</span>
+      </a>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="sec-head reveal">
+          <span class="sec-tag">01 // about</span>
+          <h2 class="sec-title">Learning to turn ideas <span class="grad-text">into intelligence.</span></h2>
+        </div>
+        <div class="about-text">
+          <p class="reveal" style="--d:.05s">
+            I'm a <b>Computer Science student specializing in AI/ML</b> who builds ML systems
+            that work beyond notebooks — with proper evaluation, tests and deployment pipelines.
+          </p>
+          <p class="reveal" style="--d:.12s">
+            My journey started with programming and gradually moved into machine learning,
+            computer vision, recommendation systems — and most recently
+            <b>ROS 2 robotics</b>, <b>MLOps</b> and <b>GenAI</b>.
+          </p>
+          <p class="reveal" style="--d:.19s">
+            I enjoy going beyond simply using models: understanding how systems work,
+            implementing them myself, and engineering them into reliable applications.
+            I'm an <b>open-source contributor with 20 merged PRs</b> to GVP-Guard
+            (vehicle tracking, ANPR, UI), and my team and I built
+            <b>Trishul UGV — autonomous navigation for a 4WD rover</b> — at a
+            <b>36-hour national-level hackathon</b>.
+          </p>
+          <div class="about-quote reveal" style="--d:.26s">
+            <span class="quote-mark">“</span>
+            Currently building autonomous navigation systems with ROS 2 + computer vision —
+            growing from an AI/ML learner into an AI Engineer.
+            <span class="quote-mark close">”</span>
+          </div>
+          <div class="about-facts reveal" style="--d:.33s">
+            <div class="fact"><span>🎯</span><div><b>Focused on</b>recommendation systems · real-time detection · GenAI</div></div>
+            <div class="fact"><span>📖</span><div><b>Reading</b>Dive into Deep Learning (d2l.ai)</div></div>
+            <div class="fact"><span>🛠️</span><div><b>Building</b>BrandGuard — AI counterfeit detection</div></div>
+            <div class="fact"><span>📍</span><div><b>Based in</b>Dadra, DNH &amp; DD, India</div></div>
+          </div>
+          <!-- GitHub stat cards: render live on GitHub Pages; hidden automatically if the service is unreachable -->
+          <div class="gh-stats reveal" style="--d:.4s">
+            <img src="https://github-stats-extended.vercel.app/api?username=OmkarSolat-17&show_icons=true&theme=tokyonight&hide_border=true&count_private=true" alt="Omkar Solat — GitHub stats" height="170" loading="lazy" onerror="this.style.display='none'" />
+            <img src="https://streak-stats.demolab.com/?user=OmkarSolat-17&theme=tokyonight&hide_border=true&border_radius=10" alt="Omkar Solat — GitHub streak" height="170" loading="lazy" onerror="this.style.display='none'" />
+            <img src="https://github-stats-extended.vercel.app/api/top-langs/?username=OmkarSolat-17&layout=compact&theme=tokyonight&hide_border=true&langs_count=8" alt="Omkar Solat — top languages" height="170" loading="lazy" onerror="this.style.display='none'" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ EXPERIENCE ============ -->
+    <section id="experience" class="section">
+      <div class="container">
+        <div class="sec-head reveal">
+          <span class="sec-tag">02 // experience</span>
+          <h2 class="sec-title">Where I've <span class="grad-text">worked &amp; contributed.</span></h2>
+        </div>
+        <div class="timeline">
+          <div class="tl-item reveal" style="--d:.05s">
+            <div class="tl-dot"></div>
+            <div class="tl-card tilt">
+              <div class="tl-top">
+                <h3>AI/ML Intern <span class="tl-org">@ CodeAlpha</span></h3>
+                <span class="tl-period">2026 · 1 month · Remote</span>
+              </div>
+              <p>
+                Completed a one-month online AI/ML internship, shipping four production-style
+                AI applications end-to-end — from model to working web app:
+              </p>
+              <ul>
+                <li><b>Real-time object detection &amp; tracking</b> — YOLOv5su + ByteTrack with a live web analytics dashboard</li>
+                <li><b>NLP FAQ chatbot</b> — TF-IDF similarity matching with a modern dark UI</li>
+                <li><b>AI music generation</b> — text-to-music with Meta MusicGen &amp; Hugging Face</li>
+                <li><b>Multilingual translation tool</b> — Flask app with speech support</li>
+              </ul>
+              <div class="proj-tags"><span>Python</span><span>Flask</span><span>YOLO</span><span>NLP</span></div>
+            </div>
+          </div>
+          <div class="tl-item reveal" style="--d:.15s">
+            <div class="tl-dot"></div>
+            <div class="tl-card tilt">
+              <div class="tl-top">
+                <h3>Open-Source Contributor <span class="tl-org">@ GVP-Guard</span></h3>
+                <span class="tl-period">Nov 2026 · 20 merged PRs</span>
+              </div>
+              <p>
+                <a class="inline-link" href="https://github.com/Logical-Sprinters/GVP-Guard" target="_blank" rel="noopener">GVP-Guard — Guard Verification Platform ↗</a>
+              </p>
+              <ul>
+                <li><b>Computer vision:</b> vehicle detection pipeline, ByteTrack multi-object tracking, ANPR integration</li>
+                <li><b>Features:</b> evidence download system, cleanup-request workflow, incident association logic</li>
+                <li><b>Frontend:</b> responsive UI/UX redesign · <b>Infra:</b> weight automation, benchmarking tools · <b>Docs:</b> full README rebuild</li>
+              </ul>
+              <div class="proj-tags"><span>Computer Vision</span><span>ByteTrack</span><span>UI/UX</span><span>2× Pull Shark</span></div>
+            </div>
+          </div>
+          <div class="tl-item reveal" style="--d:.25s">
+            <div class="tl-dot"></div>
+            <div class="tl-card tilt">
+              <div class="tl-top">
+                <h3>National-Level Hackathon — Selected <span class="tl-org">@ 36-hour finale</span></h3>
+                <span class="tl-period">2026 · Team build</span>
+              </div>
+              <p>
+                Selected for a <b>36-hour national-level hackathon</b>. My team and I engineered
+                <b><a class="inline-link" href="https://github.com/OmkarSolat-17/trishul-ugv-integrated" target="_blank" rel="noopener">Trishul UGV ↗</a></b> —
+                autonomous outdoor navigation for a 4WD Unmanned Ground Vehicle —
+                from blank repo to live demo under hackathon pressure:
+              </p>
+              <ul>
+                <li><b>ROS 2 Jazzy + Gazebo Harmonic</b> simulation with SLAM &amp; Nav2 lifecycle management</li>
+                <li><b>YOLO-based perception</b> with 3D ground-plane obstacle rejection</li>
+                <li><b>Live Mission Control dashboard</b> — real-time web UI for mission monitoring</li>
+              </ul>
+              <div class="proj-tags"><span>ROS 2</span><span>Gazebo</span><span>YOLO</span><span>Teamwork</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="achv-strip reveal" style="--d:.3s">
+          <div class="achv"><span class="achv-emoji">🦈</span><div><b>2× Pull Shark</b><small>GitHub achievement</small></div></div>
+          <div class="achv"><span class="achv-emoji">🤝</span><div><b>Pair Extraordinaire</b><small>co-authored merges</small></div></div>
+          <div class="achv"><span class="achv-emoji">⚡</span><div><b>Quickdraw</b><small>GitHub achievement</small></div></div>
+          <div class="achv"><span class="achv-emoji">🌍</span><div><b>20+ PRs merged</b><small>open source</small></div></div>
+          <div class="achv"><span class="achv-emoji">🏆</span><div><b>National hackathon</b><small>36-hr · Trishul UGV</small></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SKILLS ============ -->
+    <section id="skills" class="section">
+      <div class="container">
+        <div class="sec-head reveal">
+          <span class="sec-tag">03 // skills</span>
+          <h2 class="sec-title">Tools I use to <span class="grad-text">build things.</span></h2>
+        </div>
+      </div>
+      <div class="marquee reveal" style="--d:.1s" aria-hidden="true">
+        <div class="marquee-track">
+          <span>Python</span><span>PyTorch</span><span>TensorFlow</span><span>OpenCV</span><span>ROS 2</span><span>Gazebo</span><span>YOLO</span><span>MediaPipe</span><span>Docker</span><span>scikit-learn</span><span>NumPy</span><span>Pandas</span>
+          <span>Python</span><span>PyTorch</span><span>TensorFlow</span><span>OpenCV</span><span>ROS 2</span><span>Gazebo</span><span>YOLO</span><span>MediaPipe</span><span>Docker</span><span>scikit-learn</span><span>NumPy</span><span>Pandas</span>
+        </div>
+      </div>
+      <div class="marquee reveal" style="--d:.18s" aria-hidden="true">
+        <div class="marquee-track rev">
+          <span>Next.js</span><span>TypeScript</span><span>React</span><span>Flask</span><span>Git</span><span>GitHub Actions</span><span>pytest</span><span>MySQL</span><span>SQLite</span><span>MLflow</span><span>Hugging Face</span><span>REST APIs</span>
+          <span>Next.js</span><span>TypeScript</span><span>React</span><span>Flask</span><span>Git</span><span>GitHub Actions</span><span>pytest</span><span>MySQL</span><span>SQLite</span><span>MLflow</span><span>Hugging Face</span><span>REST APIs</span>
+        </div>
+      </div>
+      <div class="container">
+        <div class="skills-grid">
+          <div class="skill-card reveal tilt" style="--d:.05s">
+            <h3><span class="sk-ico">🧠</span> AI &amp; Machine Learning</h3>
+            <div class="chips"><span>Machine Learning</span><span>Deep Learning</span><span>Computer Vision</span><span>Recommendation Systems</span><span>Model Evaluation</span><span>Feature Engineering</span></div>
+          </div>
+          <div class="skill-card reveal tilt" style="--d:.1s">
+            <h3><span class="sk-ico">⌨️</span> Languages</h3>
+            <div class="chips"><span>Python</span><span>TypeScript</span><span>JavaScript</span><span>Java</span><span>C</span><span>SQL</span></div>
+          </div>
+          <div class="skill-card reveal tilt" style="--d:.15s">
+            <h3><span class="sk-ico">🔮</span> ML / DL Stack</h3>
+            <div class="chips"><span>PyTorch</span><span>TensorFlow</span><span>scikit-learn</span><span>Hugging Face</span><span>MediaPipe</span><span>YOLO</span></div>
+          </div>
+          <div class="skill-card reveal tilt" style="--d:.2s">
+            <h3><span class="sk-ico">🗃️</span> Data</h3>
+            <div class="chips"><span>NumPy</span><span>Pandas</span><span>MySQL</span><span>SQLite</span><span>Data Cleaning</span><span>RMSE / NDCG evals</span></div>
+          </div>
+          <div class="skill-card reveal tilt" style="--d:.25s">
+            <h3><span class="sk-ico">⚙️</span> Engineering &amp; MLOps</h3>
+            <div class="chips"><span>Docker</span><span>CI/CD · GitHub Actions</span><span>pytest</span><span>MLflow</span><span>Model Serving</span><span>Git</span></div>
+          </div>
+          <div class="skill-card reveal tilt" style="--d:.3s">
+            <h3><span class="sk-ico">🤖</span> Robotics &amp; Web</h3>
+            <div class="chips"><span>ROS 2 Jazzy</span><span>Gazebo Harmonic</span><span>Nav2 / SLAM</span><span>Next.js</span><span>React</span><span>Flask</span></div>
+          </div>
+        </div>
+        <p class="currently reveal" style="--d:.35s">
+          <span class="pulse-dot"></span> Currently exploring: <b>MLOps</b>, <b>model deployment</b>, <b>LLM fine-tuning</b> &amp; <b>cloud AI</b>
+        </p>
+      </div>
+    </section>
+
+    <!-- ============ PROJECTS ============ -->
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="sec-head reveal">
+          <span class="sec-tag">04 // projects</span>
+          <h2 class="sec-title">Things I've <span class="grad-text">built.</span></h2>
+        </div>
+
+        <div class="featured-grid">
+          <article class="proj-card featured tilt hue-cyan reveal" style="--d:.05s">
+            <div class="proj-visual">
+              <span class="proj-emoji">🛰️</span>
+              <span class="scan"></span>
+            </div>
+            <div class="proj-body">
+              <div class="proj-top">
+                <span class="proj-cat">ROBOTICS · AUTONOMOUS NAVIGATION</span>
+                <span class="proj-badge">🏆 36-hr National Hackathon</span>
+              </div>
+              <h3>Trishul UGV — Autonomous Navigation</h3>
+              <p>
+                Built with my team for a 36-hour national-level hackathon: simulation-based
+                autonomous outdoor navigation for a 4WD Unmanned Ground Vehicle — ROS 2 Jazzy +
+                Gazebo Harmonic with SLAM &amp; Nav2 lifecycle management, YOLO-based perception
+                with 3D ground-plane obstacle rejection, and a live web Mission Control dashboard.
+              </p>
+              <div class="proj-meta"><span>46+ commits</span><span>SLAM + Nav2</span><span>Live dashboard</span></div>
+              <div class="proj-tags"><span>ROS 2</span><span>Gazebo</span><span>Nav2</span><span>SLAM</span><span>YOLO</span><span>OpenCV</span></div>
+              <div class="proj-links">
+                <a class="btn btn-small btn-primary" href="https://github.com/OmkarSolat-17/trishul-ugv-integrated" target="_blank" rel="noopener">View code ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="proj-card featured tilt hue-violet reveal" style="--d:.15s">
+            <div class="proj-visual">
+              <span class="proj-emoji">🎙️</span>
+              <span class="scan"></span>
+            </div>
+            <div class="proj-body">
+              <div class="proj-top">
+                <span class="proj-cat">VOICE AI · EDTECH</span>
+                <span class="proj-badge">🔥 184 COMMITS</span>
+              </div>
+              <h3>Vaani — Voice Learning Assistant</h3>
+              <p>
+                Voice-first learning assistant that teaches in Hindi, Gujarati and English —
+                built for students on low-end phones. Offline-first PWA with 2,455 unit tests,
+                45 acceptance checks and zero axe accessibility violations across 138 scans.
+              </p>
+              <div class="proj-meta"><span>2,455 tests</span><span>3 languages</span><span>Offline-first</span></div>
+              <div class="proj-tags"><span>Next.js</span><span>TypeScript</span><span>Web Speech</span><span>PWA</span><span>Accessibility</span></div>
+              <div class="proj-links">
+                <a class="btn btn-small btn-primary" href="https://vaani-voice-learning-assistant.vercel.app" target="_blank" rel="noopener">Live demo ↗</a>
+                <a class="btn btn-small btn-ghost" href="https://github.com/OmkarSolat-17/vaani-voice-learning-assistant" target="_blank" rel="noopener">View code</a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="proj-grid">
+          <article class="proj-card tilt hue-pink reveal" style="--d:.05s">
+            <div class="proj-visual"><span class="proj-emoji">🧭</span><span class="scan"></span></div>
+            <div class="proj-top"><span class="proj-cat">AI PLATFORM</span></div>
+            <h3>MargDarshak-AI</h3>
+            <p>AI-powered career platform for engineering students — personalized recommendations, skill-gap analysis, adaptive assessments and learning roadmaps on a knowledge graph.</p>
+            <div class="proj-tags"><span>Next.js</span><span>TypeScript</span><span>Knowledge Graph</span></div>
+            <div class="proj-link-row">
+              <a class="proj-link" href="https://marg-darshak-ai.vercel.app" target="_blank" rel="noopener">Live demo ↗</a>
+              <a class="proj-link" href="https://github.com/OmkarSolat-17/MargDarshak-AI" target="_blank" rel="noopener">View code ↗</a>
+            </div>
+          </article>
+
+          <article class="proj-card tilt hue-green reveal" style="--d:.1s">
+            <div class="proj-visual"><span class="proj-emoji">🛡️</span><span class="scan"></span></div>
+            <div class="proj-top"><span class="proj-cat">AI · BRAND GOVERNANCE</span></div>
+            <h3>BrandGuard</h3>
+            <p>AI brand-protection &amp; counterfeit-detection platform — deep-learning verification pipeline, responsive web UI and Docker-ready deployment with structured, collaborative documentation.</p>
+            <div class="proj-tags"><span>Flask</span><span>Deep Learning</span><span>Docker</span></div>
+            <a class="proj-link" href="https://github.com/OmkarSolat-17/BrandGuard" target="_blank" rel="noopener">View code ↗</a>
+          </article>
+
+          <article class="proj-card tilt hue-cyan reveal" style="--d:.15s">
+            <div class="proj-visual"><span class="proj-emoji">🤟</span><span class="scan"></span></div>
+            <div class="proj-top"><span class="proj-cat">COMPUTER VISION</span></div>
+            <h3>Sign Language Recognition</h3>
+            <p>Real-time sign-language → text with a CNN classifier, MediaPipe hand detection, confidence-aware inference and a 60-test CI suite across Python 3.10–3.12.</p>
+            <div class="proj-tags"><span>TensorFlow</span><span>OpenCV</span><span>MediaPipe</span></div>
+            <a class="proj-link" href="https://github.com/OmkarSolat-17/Sign-Language-Recognition-System" target="_blank" rel="noopener">View code ↗</a>
+          </article>
+
+          <article class="proj-card tilt hue-violet reveal" style="--d:.2s">
+            <div class="proj-visual"><span class="proj-emoji">🎬</span><span class="scan"></span></div>
+            <div class="proj-top"><span class="proj-cat">RECOMMENDER SYSTEMS</span></div>
+            <h3>Movie Recommendation Engine</h3>
+            <p>Six recommendation algorithms (SVD, TF-IDF, hybrid) compared under a leakage-safe protocol — RMSE, NDCG@K, Precision@K, with full pytest + GitHub Actions CI/CD.</p>
+            <div class="proj-tags"><span>Python</span><span>scikit-learn</span><span>SVD</span><span>CI/CD</span></div>
+            <a class="proj-link" href="https://github.com/OmkarSolat-17/Movie-Recommendation-System" target="_blank" rel="noopener">View code ↗</a>
+          </article>
+
+          <article class="proj-card tilt hue-pink reveal" style="--d:.25s">
+            <div class="proj-visual"><span class="proj-emoji">👁️</span><span class="scan"></span></div>
+            <div class="proj-top"><span class="proj-cat">DETECTION &amp; TRACKING</span></div>
+            <h3>Object Detection &amp; Tracking</h3>
+            <p>Real-time YOLOv5su detection + ByteTrack multi-object tracking with bounding boxes, tracking IDs and a live web analytics dashboard.</p>
+            <div class="proj-tags"><span>YOLOv5</span><span>ByteTrack</span><span>Flask</span><span>OpenCV</span></div>
+            <a class="proj-link" href="https://github.com/OmkarSolat-17/CodeAlpha_Object-Detection-and-Tracking" target="_blank" rel="noopener">View code ↗</a>
+          </article>
+
+          <article class="proj-card tilt hue-green reveal" style="--d:.3s">
+            <div class="proj-visual"><span class="proj-emoji">🩸</span><span class="scan"></span></div>
+            <div class="proj-top"><span class="proj-cat">FULL-STACK · HEALTHCARE</span></div>
+            <h3>BloodBridge</h3>
+            <p>Blood donation platform prototype with donor matching, blood-bank inventory, appointments and emergency requests — built with Flask and SQLite.</p>
+            <div class="proj-tags"><span>Flask</span><span>SQLite</span><span>Healthcare</span></div>
+            <a class="proj-link" href="https://github.com/OmkarSolat-17/BloodBridge" target="_blank" rel="noopener">View code ↗</a>
+          </article>
+        </div>
+
+        <div class="more-row reveal" style="--d:.35s">
+          <span class="more-label">more experiments →</span>
+          <a href="https://github.com/OmkarSolat-17/CodeAlpha_FAQs-Chatbot" target="_blank" rel="noopener" class="mini-chip">🤖 FAQ Chatbot</a>
+          <a href="https://github.com/OmkarSolat-17/CodeAlpha_Music-Generation-with-AI" target="_blank" rel="noopener" class="mini-chip">🎵 AI Music Generation</a>
+          <a href="https://github.com/OmkarSolat-17/CodeAlpha_Language-Translation-Tool" target="_blank" rel="noopener" class="mini-chip">🌐 Translation Tool</a>
+          <a href="https://github.com/OmkarSolat-17/Typing-Racing-Game" target="_blank" rel="noopener" class="mini-chip">🏎️ Typing Racer</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ JOURNEY ============ -->
+    <section id="journey" class="section">
+      <div class="container">
+        <div class="sec-head reveal">
+          <span class="sec-tag">05 // journey</span>
+          <h2 class="sec-title">From learning <span class="grad-text">to building.</span></h2>
+        </div>
+        <div class="j-steps">
+          <div class="j-step reveal" style="--d:.05s">
+            <div class="j-dot">01</div>
+            <div class="j-card tilt">
+              <span class="j-phase">FOUNDATION · DONE</span>
+              <h4>Programming &amp; CS</h4>
+              <p>Programming, problem solving, OOP, databases and core CS concepts.</p>
+              <div class="chips"><span>Python</span><span>C</span><span>Java</span><span>SQL</span><span>DSA</span></div>
+            </div>
+          </div>
+          <div class="j-step reveal" style="--d:.12s">
+            <div class="j-dot">02</div>
+            <div class="j-card tilt">
+              <span class="j-phase">AI/ML · DONE</span>
+              <h4>Entering Machine Learning</h4>
+              <p>Data, ML workflows, model building, evaluation and the math behind it.</p>
+              <div class="chips"><span>NumPy</span><span>Pandas</span><span>ML</span></div>
+            </div>
+          </div>
+          <div class="j-step reveal" style="--d:.19s">
+            <div class="j-dot">03</div>
+            <div class="j-card tilt">
+              <span class="j-phase">SYSTEMS · ACTIVE</span>
+              <h4>Turning Concepts Into Systems</h4>
+              <p>Internship builds, open-source PRs and hackathons — shipping real apps.</p>
+              <div class="chips"><span>OpenCV</span><span>Flask</span><span>CI/CD</span></div>
+            </div>
+          </div>
+          <div class="j-step reveal" style="--d:.26s">
+            <div class="j-dot">04</div>
+            <div class="j-card tilt">
+              <span class="j-phase">CURRENT FOCUS</span>
+              <h4>Robotics &amp; MLOps</h4>
+              <p>ROS 2 autonomous navigation, Docker, model serving and ML pipelines.</p>
+              <div class="chips"><span>ROS 2</span><span>Docker</span><span>MLflow</span></div>
+            </div>
+          </div>
+          <div class="j-step reveal" style="--d:.33s">
+            <div class="j-dot">05</div>
+            <div class="j-card tilt">
+              <span class="j-phase">WHAT'S NEXT</span>
+              <h4>Production AI Engineer</h4>
+              <p>LLM fine-tuning, GenAI applications, cloud AI and deeper engineering.</p>
+              <div class="chips"><span>LLMs</span><span>GenAI</span><span>Cloud AI</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ WRITING ============ -->
+    <section id="writing" class="section">
+      <div class="container">
+        <div class="sec-head reveal">
+          <span class="sec-tag">06 // writing</span>
+          <h2 class="sec-title">Notes along <span class="grad-text">the way.</span></h2>
+        </div>
+        <div class="proj-grid">
+          <article class="proj-card tilt hue-violet reveal" style="--d:.05s">
+            <div class="proj-visual"><span class="proj-emoji">✍️</span><span class="scan"></span></div>
+            <div class="proj-top"><span class="proj-cat">BLOG</span></div>
+            <h3>MyBloggy</h3>
+            <p>Articles on web development and AI — every topic written while learning it, explained in plain words with examples you can follow.</p>
+            <div class="proj-tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+            <a class="proj-link" href="https://github.com/OmkarSolat-17/MyBloggy" target="_blank" rel="noopener">Read on GitHub ↗</a>
+          </article>
+
+          <article class="proj-card tilt hue-cyan reveal" style="--d:.1s">
+            <div class="proj-visual"><span class="proj-emoji">🧩</span><span class="scan"></span></div>
+            <div class="proj-top"><span class="proj-cat">DSA JOURNAL</span></div>
+            <h3>LeetCode Daily</h3>
+            <p>My daily LeetCode practice — Python solutions grouped by topic, with time and space complexity written out for every single problem.</p>
+            <div class="proj-tags"><span>Python</span><span>DSA</span><span>LeetCode</span></div>
+            <a class="proj-link" href="https://github.com/OmkarSolat-17/Leetcode-Daily" target="_blank" rel="noopener">Browse solutions ↗</a>
+          </article>
+
+          <article class="proj-card tilt hue-green reveal" style="--d:.15s">
+            <div class="proj-visual"><span class="proj-emoji">📝</span><span class="scan"></span></div>
+            <div class="proj-top"><span class="proj-cat">COMING SOON</span></div>
+            <h3>Project Deep-Dives</h3>
+            <p>Write-ups on the Trishul UGV autonomy pipeline, leakage-safe recommender evaluation and MLOps experiments — in progress.</p>
+            <div class="proj-tags"><span>ROS 2</span><span>Recommenders</span><span>MLOps</span></div>
+            <span class="proj-link soon">in the works…</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CERTIFICATIONS ============ -->
+    <section id="certifications" class="section">
+      <div class="container">
+        <div class="sec-head reveal">
+          <span class="sec-tag">07 // credentials</span>
+          <h2 class="sec-title">Learning, <span class="grad-text">certified.</span></h2>
+        </div>
+        <!-- 
+          CERTIFICATE FILES: drop your PDFs into assets/certs/ with these exact names,
+          or replace each href with your official credential URL (Credly / Coursera / Drive link).
+          Placeholder PDFs are included so nothing 404s — just overwrite them.
+          See DEPLOY.md for the checklist.
+        -->
+        <div class="cert-grid">
+          <a class="cert-card reveal tilt" style="--d:.05s" href="assets/certs/ibm-ai-engineering.pdf" target="_blank" rel="noopener">
+            <span class="cert-emoji">🧠</span>
+            <h3>IBM AI Engineering</h3>
+            <p class="cert-issuer">IBM</p>
+            <span class="cert-type">PROFESSIONAL CERTIFICATE</span>
+            <span class="cert-verify">certificate ↗</span>
+          </a>
+          <a class="cert-card reveal tilt" style="--d:.1s" href="assets/certs/ml-specialization.pdf" target="_blank" rel="noopener">
+            <span class="cert-emoji">📐</span>
+            <h3>Machine Learning Specialization</h3>
+            <p class="cert-issuer">Machine Learning</p>
+            <span class="cert-type">SPECIALIZATION</span>
+            <span class="cert-verify">certificate ↗</span>
+          </a>
+          <a class="cert-card reveal tilt" style="--d:.15s" href="assets/certs/azure-ai.pdf" target="_blank" rel="noopener">
+            <span class="cert-emoji">☁️</span>
+            <h3>Microsoft Azure AI</h3>
+            <p class="cert-issuer">Microsoft</p>
+            <span class="cert-type">PROFESSIONAL CREDENTIAL</span>
+            <span class="cert-verify">certificate ↗</span>
+          </a>
+          <a class="cert-card reveal tilt" style="--d:.2s" href="assets/certs/mlops-deployment.pdf" target="_blank" rel="noopener">
+            <span class="cert-emoji">⚙️</span>
+            <h3>MLOps Deployment</h3>
+            <p class="cert-issuer">Machine Learning Operations</p>
+            <span class="cert-type">SPECIALIZED TRAINING</span>
+            <span class="cert-verify">certificate ↗</span>
+          </a>
+          <a class="cert-card reveal tilt" style="--d:.25s" href="assets/certs/google-ai-essentials.pdf" target="_blank" rel="noopener">
+            <span class="cert-emoji">💡</span>
+            <h3>Google AI Essentials</h3>
+            <p class="cert-issuer">Google</p>
+            <span class="cert-type">PROFESSIONAL COURSE</span>
+            <span class="cert-verify">certificate ↗</span>
+          </a>
+          <a class="cert-card reveal tilt" style="--d:.3s" href="assets/certs/codealpha-internship.pdf" target="_blank" rel="noopener">
+            <span class="cert-emoji">🎓</span>
+            <h3>AI/ML Internship — CodeAlpha</h3>
+            <p class="cert-issuer">CodeAlpha · 1-month online internship</p>
+            <span class="cert-type">INTERNSHIP CERTIFICATE</span>
+            <span class="cert-verify">certificate ↗</span>
+          </a>
+          <div class="cert-card more reveal" style="--d:.35s">
+            <span class="cert-emoji">➕</span>
+            <h3>More coming soon</h3>
+            <p class="cert-issuer">Advanced ML · Production AI · Open Source</p>
+            <span class="cert-type">IN PROGRESS</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section id="contact" class="section contact">
+      <div class="container">
+        <div class="contact-box reveal">
+          <span class="sec-tag">08 // contact</span>
+          <h2 class="contact-title">Let's build something <span class="grad-text">intelligent.</span></h2>
+          <p>
+            I'm always up for learning, building interesting projects and connecting with
+            people working in AI, robotics and software. Open to internships,
+            collaborations and open source.
+          </p>
+          <div class="contact-actions">
+            <a href="mailto:omkarsolat2007@gmail.com" class="btn btn-primary">✉️ omkarsolat2007@gmail.com</a>
+            <button id="copyEmail" class="btn btn-ghost" type="button">📋 Copy email</button>
+            <a href="assets/Omkar_Solat_Resume.pdf" target="_blank" rel="noopener" class="btn btn-ghost">📄 Résumé</a>
+          </div>
+          <div class="hero-socials center">
+            <a href="https://github.com/OmkarSolat-17" target="_blank" rel="noopener" aria-label="GitHub" class="soc">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.35.78 1.04.78 2.1v3.12c0 .3.21.66.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+            </a>
+            <a href="https://www.linkedin.com/in/omkar-solat-os17" target="_blank" rel="noopener" aria-label="LinkedIn" class="soc">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"/></svg>
+            </a>
+            <a href="https://leetcode.com/u/omkarsolat_17/" target="_blank" rel="noopener" aria-label="LeetCode" class="soc">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M13.5 3 7 9.5a3.5 3.5 0 0 0 0 5l6.5 6.5"/><path d="M10.5 12H21"/><path d="M17.5 8.5 21 12l-3.5 3.5"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© <span id="year">2026</span> Omkar Solat · All rights reserved.</p>
+  </footer>
+
+  <button id="toTop" class="back-to-top" aria-label="Back to top">↑</button>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
