@@ -711,12 +711,24 @@
       requestAnimationFrame(loop);
     }
 
-    const HOVER_SEL = "a, button, .tilt, .orb-chip, input, textarea, [data-cursor]";
+    // adaptive color: detect what's under the cursor and recolor dot + ring
+    const CONTEXTS = [
+      [".proj-card.hue-cyan", "hue-cyan"],
+      [".proj-card.hue-violet", "hue-violet"],
+      [".proj-card.hue-pink", "hue-pink"],
+      [".proj-card.hue-green", "hue-green"],
+      [".orb-chip", "chip"],
+      [".tilt", "card"],
+      ["input, textarea", "text"],
+      ["a, button, .mini-chip", "link"],
+    ];
     document.addEventListener("mouseover", (e) => {
-      if (e.target.closest(HOVER_SEL)) ring.classList.add("is-hover");
-    });
-    document.addEventListener("mouseout", (e) => {
-      if (e.target.closest(HOVER_SEL)) ring.classList.remove("is-hover");
+      let key = "";
+      for (const [sel, name] of CONTEXTS) {
+        if (e.target.closest(sel)) { key = name; break; }
+      }
+      document.body.dataset.cursorMode = key;
+      ring.classList.toggle("is-hover", Boolean(key));
     });
     document.addEventListener("mousedown", () => ring.classList.add("is-down"));
     document.addEventListener("mouseup", () => ring.classList.remove("is-down"));
