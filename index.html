@@ -9,16 +9,17 @@
   <meta property="og:description" content="ML systems · Computer Vision · ROS 2 Robotics · Open Source. Projects, experience and skills." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://omkarsolat-17.github.io/portfolio/" />
-  <meta property="og:image" content="https://omkarsolat-17.github.io/portfolio/assets/og-banner.png" />
+  <meta property="og:image" content="https://omkarsolat-17.github.io/portfolio/assets/og-banner.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="Omkar Solat — AI/ML Engineer in the Making" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Omkar Solat — AI/ML Engineer in the Making" />
   <meta name="twitter:description" content="ML systems · Computer Vision · ROS 2 Robotics · Open Source. Projects, experience and skills." />
-  <meta name="twitter:image" content="https://omkarsolat-17.github.io/portfolio/assets/og-banner.png" />
+  <meta name="twitter:image" content="https://omkarsolat-17.github.io/portfolio/assets/og-banner.jpg" />
   <link rel="canonical" href="https://omkarsolat-17.github.io/portfolio/" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2322d3ee'/%3E%3Cstop offset='.5' stop-color='%238b5cf6'/%3E%3Cstop offset='1' stop-color='%23ec4899'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='%23070b18'/%3E%3Ctext x='32' y='42' font-family='monospace' font-size='26' font-weight='700' fill='url(%23g)' text-anchor='middle'%3EOS%3C/text%3E%3C/svg%3E" />
+  <link rel="preload" href="assets/profile.jpg" as="image" fetchpriority="high" />
   <link rel="stylesheet" href="style.css" />
   <script type="application/ld+json">
   {
@@ -72,8 +73,14 @@
           <li><a href="#certifications" class="nav-link" data-section="certifications">Certs</a></li>
           <li><a href="#contact" class="nav-link" data-section="contact">Contact</a></li>
         </ul>
-        <a href="https://omkarsolat-17.github.io/portfolio/assets/Omkar_Solat_Resume.pdf" target="_blank" rel="noopener" class="nav-cta">Résumé ↗</a>
+        <a href="assets/Omkar_Solat_Resume.pdf" target="_blank" rel="noopener" class="nav-cta">
+          <span>Résumé</span> <span class="cta-arrow" aria-hidden="true">↗</span>
+        </a>
       </nav>
+      <button id="themeToggle" class="theme-toggle" aria-label="Toggle light / dark theme" title="Toggle theme (also in ⌘K)">
+        <span class="tt-moon" aria-hidden="true">🌙</span>
+        <span class="tt-sun" aria-hidden="true">☀️</span>
+      </button>
       <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
@@ -84,6 +91,16 @@
     <!-- ============ HERO ============ -->
     <section id="home" class="hero">
       <canvas id="net" aria-hidden="true"></canvas>
+
+      <!-- Ambient floating AI/math glyphs -->
+      <div class="hero-glyphs" aria-hidden="true">
+        <span class="glyph g1" style="--gx: 5%; --gy: 20%; --gd: 7s;">∇L(θ)</span>
+        <span class="glyph g2" style="--gx: 90%; --gy: 14%; --gd: 8.5s;">yolo.detect()</span>
+        <span class="glyph g3" style="--gx: 4%; --gy: 74%; --gd: 7.5s;">ros2_node</span>
+        <span class="glyph g4" style="--gx: 91%; --gy: 76%; --gd: 9s;">softmax(z)</span>
+        <span class="glyph g5" style="--gx: 46%; --gy: 8%; --gd: 6.8s;">W·x + b</span>
+      </div>
+
       <div class="hero-wrap">
         <div class="hero-grid">
 
@@ -104,7 +121,7 @@
             </p>
             <div class="hero-cta reveal" style="--d:.45s">
               <a href="#projects" class="btn btn-primary">View My Work</a>
-              <a href="https://omkarsolat-17.github.io/portfolio/assets/Omkar_Solat_Resume.pdf" target="_blank" rel="noopener" class="btn btn-ghost">Résumé ↗</a>
+              <a href="assets/Omkar_Solat_Resume.pdf" target="_blank" rel="noopener" class="btn btn-ghost">Résumé ↗</a>
             </div>
             <div class="hero-socials reveal" style="--d:.55s">
               <a href="https://github.com/OmkarSolat-17" target="_blank" rel="noopener" aria-label="GitHub" class="soc">
@@ -125,16 +142,20 @@
 
           <div class="hero-visual reveal-zoom reveal" style="--d:.3s">
             <div class="orbit-stage" id="orbitStage">
+              <!-- Dynamic neural constellation canvas -->
+              <canvas id="orbitCanvas" class="orbit-canvas" aria-hidden="true"></canvas>
+
               <div class="orbit-halo" aria-hidden="true"></div>
-              <div class="orbit-ring r1" aria-hidden="true"></div>
-              <div class="orbit-ring r2" aria-hidden="true"></div>
+              <div class="orbit-ellipse e1" aria-hidden="true"></div>
+              <div class="orbit-ellipse e2" aria-hidden="true"></div>
 
               <div class="avatar-pos">
+                <div class="avatar-shockwave" id="avatarShockwave" aria-hidden="true"></div>
                 <div class="avatar-frame" id="avatarTilt">
                   <span class="avatar-initials" aria-hidden="true">OS</span>
-                  <img src="https://omkarsolat-17.github.io/portfolio/assets/profile.jpg"
+                  <img src="assets/profile.jpg"
                        alt="Omkar Solat"
-                       loading="lazy"
+                       loading="eager" fetchpriority="high" decoding="async"
                        onerror="if(!this.dataset.f){this.dataset.f=1;this.src='https://avatars.githubusercontent.com/u/252471077?v=4';}else{this.style.display='none';}" />
                 </div>
               </div>
@@ -148,14 +169,9 @@
               <span class="orb-chip" data-speed="22" data-dir="1"  data-size="0.70">🧠 TensorFlow</span>
               <span class="orb-chip" data-speed="19" data-dir="1"  data-size="0.92">🐳 Docker</span>
               <span class="orb-chip" data-speed="17" data-dir="-1" data-size="0.58">⚛️ Next.js</span>
-              <span class="orb-chip" data-speed="21" data-dir="1"  data-size="0.82">📈 scikit-learn</span>
-              <span class="orb-chip" data-speed="13" data-dir="-1" data-size="0.74">🌱 Git</span>
-              <span class="orb-chip" data-speed="23" data-dir="1"  data-size="0.64">🗄️ SQL</span>
+              <span class="orb-chip" data-speed="21" data-dir="1"  data-size="0.80">📈 scikit-learn</span>
               <span class="orb-chip" data-speed="16" data-dir="-1" data-size="0.86">✨ GenAI</span>
 
-              <a class="float-badge fb1" href="https://github.com/OmkarSolat-17/trishul-ugv-integrated" target="_blank" rel="noopener">
-                🏆 36-hr National Hackathon
-              </a>
               <a class="float-badge fb2" href="https://github.com/OmkarSolat-17" target="_blank" rel="noopener">
                 🦈 2× Pull Shark · 20+ PRs
               </a>
@@ -164,24 +180,7 @@
 
         </div>
 
-        <div class="hero-stats reveal" style="--d:.65s">
-          <div class="stat">
-            <div class="stat-num" data-count="10" data-suffix="+">0</div>
-            <div class="stat-label">Projects built</div>
-          </div>
-          <div class="stat">
-            <div class="stat-num" data-count="20" data-suffix="+">0</div>
-            <div class="stat-label">Open-source PRs merged</div>
-          </div>
-          <div class="stat">
-            <div class="stat-num" data-count="2455" data-format="k" data-decimals="1" data-suffix="+">0</div>
-            <div class="stat-label">Automated tests on Vaani</div>
-          </div>
-          <div class="stat">
-            <div class="stat-num" data-count="36" data-suffix=" hr">0</div>
-            <div class="stat-label">National hackathon — Trishul UGV</div>
-          </div>
-        </div>
+      </div>
       </div>
 
       <a href="#about" class="scroll-hint" aria-label="Scroll down">
@@ -232,6 +231,25 @@
             <img src="https://github-stats-extended.vercel.app/api?username=OmkarSolat-17&show_icons=true&theme=tokyonight&hide_border=true&count_private=true" alt="Omkar Solat — GitHub stats" height="170" loading="lazy" onerror="this.style.display='none'" />
             <img src="https://streak-stats.demolab.com/?user=OmkarSolat-17&theme=tokyonight&hide_border=true&border_radius=10" alt="Omkar Solat — GitHub streak" height="170" loading="lazy" onerror="this.style.display='none'" />
             <img src="https://github-stats-extended.vercel.app/api/top-langs/?username=OmkarSolat-17&layout=compact&theme=tokyonight&hide_border=true&langs_count=8" alt="Omkar Solat — top languages" height="170" loading="lazy" onerror="this.style.display='none'" />
+            <!-- Live LeetCode card: rendered as real HTML (crisp at any zoom), fetched from a public API; hides itself if the API is down -->
+            <div class="lc-card" id="lcCard" hidden>
+              <div class="lc-head">
+                <span class="lc-avatar" aria-hidden="true">🧩</span>
+                <div class="lc-id"><b>omkarsolat_17</b><small>LeetCode · rank <span id="lcRank">…</span></small></div>
+              </div>
+              <div class="lc-ringwrap">
+                <svg viewBox="0 0 120 120" aria-hidden="true">
+                  <circle class="lc-track" cx="60" cy="60" r="52"></circle>
+                  <circle class="lc-prog" id="lcRing" cx="60" cy="60" r="52"></circle>
+                </svg>
+                <div class="lc-total"><b id="lcSolved">0</b><span>solved</span></div>
+              </div>
+              <div class="lc-break">
+                <div class="lc-seg easy"><b id="lcEasy">0</b><span>easy</span></div>
+                <div class="lc-seg med"><b id="lcMedium">0</b><span>med</span></div>
+                <div class="lc-seg hard"><b id="lcHard">0</b><span>hard</span></div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -377,7 +395,7 @@
         </div>
 
         <div class="featured-grid">
-          <article class="proj-card featured tilt hue-cyan reveal" style="--d:.05s">
+          <article data-cs="trishul" class="proj-card featured tilt hue-cyan reveal" style="--d:.05s">
             <div class="proj-visual">
               <span class="proj-emoji">🛰️</span>
               <span class="scan"></span>
@@ -402,7 +420,7 @@
             </div>
           </article>
 
-          <article class="proj-card featured tilt hue-violet reveal" style="--d:.15s">
+          <article data-cs="vaani" class="proj-card featured tilt hue-violet reveal" style="--d:.15s">
             <div class="proj-visual">
               <span class="proj-emoji">🎙️</span>
               <span class="scan"></span>
@@ -429,7 +447,7 @@
         </div>
 
         <div class="proj-grid">
-          <article class="proj-card tilt hue-pink reveal" style="--d:.05s">
+          <article data-cs="margdarshak" class="proj-card tilt hue-pink reveal" style="--d:.05s">
             <div class="proj-visual"><span class="proj-emoji">🧭</span><span class="scan"></span></div>
             <div class="proj-top"><span class="proj-cat">AI PLATFORM</span></div>
             <h3>MargDarshak-AI</h3>
@@ -441,7 +459,7 @@
             </div>
           </article>
 
-          <article class="proj-card tilt hue-green reveal" style="--d:.1s">
+          <article data-cs="brandguard" class="proj-card tilt hue-green reveal" style="--d:.1s">
             <div class="proj-visual"><span class="proj-emoji">🛡️</span><span class="scan"></span></div>
             <div class="proj-top"><span class="proj-cat">AI · BRAND GOVERNANCE</span></div>
             <h3>BrandGuard</h3>
@@ -450,7 +468,7 @@
             <a class="proj-link" href="https://github.com/OmkarSolat-17/BrandGuard" target="_blank" rel="noopener">View code ↗</a>
           </article>
 
-          <article class="proj-card tilt hue-cyan reveal" style="--d:.15s">
+          <article data-cs="signlang" class="proj-card tilt hue-cyan reveal" style="--d:.15s">
             <div class="proj-visual"><span class="proj-emoji">🤟</span><span class="scan"></span></div>
             <div class="proj-top"><span class="proj-cat">COMPUTER VISION</span></div>
             <h3>Sign Language Recognition</h3>
@@ -459,7 +477,7 @@
             <a class="proj-link" href="https://github.com/OmkarSolat-17/Sign-Language-Recognition-System" target="_blank" rel="noopener">View code ↗</a>
           </article>
 
-          <article class="proj-card tilt hue-violet reveal" style="--d:.2s">
+          <article data-cs="movie" class="proj-card tilt hue-violet reveal" style="--d:.2s">
             <div class="proj-visual"><span class="proj-emoji">🎬</span><span class="scan"></span></div>
             <div class="proj-top"><span class="proj-cat">RECOMMENDER SYSTEMS</span></div>
             <h3>Movie Recommendation Engine</h3>
@@ -468,7 +486,7 @@
             <a class="proj-link" href="https://github.com/OmkarSolat-17/Movie-Recommendation-System" target="_blank" rel="noopener">View code ↗</a>
           </article>
 
-          <article class="proj-card tilt hue-pink reveal" style="--d:.25s">
+          <article data-cs="objdet" class="proj-card tilt hue-pink reveal" style="--d:.25s">
             <div class="proj-visual"><span class="proj-emoji">👁️</span><span class="scan"></span></div>
             <div class="proj-top"><span class="proj-cat">DETECTION &amp; TRACKING</span></div>
             <h3>Object Detection &amp; Tracking</h3>
@@ -477,7 +495,7 @@
             <a class="proj-link" href="https://github.com/OmkarSolat-17/CodeAlpha_Object-Detection-and-Tracking" target="_blank" rel="noopener">View code ↗</a>
           </article>
 
-          <article class="proj-card tilt hue-green reveal" style="--d:.3s">
+          <article data-cs="bloodbridge" class="proj-card tilt hue-green reveal" style="--d:.3s">
             <div class="proj-visual"><span class="proj-emoji">🩸</span><span class="scan"></span></div>
             <div class="proj-top"><span class="proj-cat">FULL-STACK · HEALTHCARE</span></div>
             <h3>BloodBridge</h3>
@@ -606,14 +624,14 @@
           See DEPLOY.md for the checklist.
         -->
         <div class="cert-grid">
-          <a class="cert-card reveal tilt" style="--d:.05s" href="assets/certs/ibm-ai-engineering.pdf" target="_blank" rel="noopener">
+          <a class="cert-card reveal tilt" style="--d:.05s" href="https://drive.google.com/file/d/1_uAKW3-gand8SBlslYy_tDTzBg-pLLCd/view" target="_blank" rel="noopener">
             <span class="cert-emoji">🧠</span>
             <h3>IBM AI Engineering</h3>
             <p class="cert-issuer">IBM</p>
             <span class="cert-type">PROFESSIONAL CERTIFICATE</span>
             <span class="cert-verify">certificate ↗</span>
           </a>
-          <a class="cert-card reveal tilt" style="--d:.1s" href="assets/certs/ml-specialization.pdf" target="_blank" rel="noopener">
+          <a class="cert-card reveal tilt" style="--d:.1s" href="https://drive.google.com/file/d/10o-p1g9MswHD33A1IGu7O16h5-fDu-qU/view" target="_blank" rel="noopener">
             <span class="cert-emoji">📐</span>
             <h3>Machine Learning Specialization</h3>
             <p class="cert-issuer">Machine Learning</p>
@@ -627,14 +645,14 @@
             <span class="cert-type">PROFESSIONAL CREDENTIAL</span>
             <span class="cert-verify">certificate ↗</span>
           </a>
-          <a class="cert-card reveal tilt" style="--d:.2s" href="assets/certs/mlops-deployment.pdf" target="_blank" rel="noopener">
+          <a class="cert-card reveal tilt" style="--d:.2s" href="https://drive.google.com/file/d/1Vrb0iowA7TaC7VH9gI8g2c8K1AAbR_il/view" target="_blank" rel="noopener">
             <span class="cert-emoji">⚙️</span>
             <h3>MLOps Deployment</h3>
             <p class="cert-issuer">Machine Learning Operations</p>
             <span class="cert-type">SPECIALIZED TRAINING</span>
             <span class="cert-verify">certificate ↗</span>
           </a>
-          <a class="cert-card reveal tilt" style="--d:.25s" href="assets/certs/google-ai-essentials.pdf" target="_blank" rel="noopener">
+          <a class="cert-card reveal tilt" style="--d:.25s" href="https://drive.google.com/file/d/1SYQHFgNp0rsixtz5_Uo2T-EEAsjrUEFB/view" target="_blank" rel="noopener">
             <span class="cert-emoji">💡</span>
             <h3>Google AI Essentials</h3>
             <p class="cert-issuer">Google</p>
@@ -674,6 +692,21 @@
             <button id="copyEmail" class="btn btn-ghost" type="button">📋 Copy email</button>
             <a href="assets/Omkar_Solat_Resume.pdf" target="_blank" rel="noopener" class="btn btn-ghost">📄 Résumé</a>
           </div>
+          <!--
+            CONTACT FORM: works out of the box via your mail app (fallback).
+            For instant in-page delivery, get a free key at web3forms.com (60 seconds,
+            just your email) and put it in WEB3FORMS_KEY at the top of script.js.
+          -->
+          <form id="contactForm" class="contact-form" novalidate>
+            <input type="text" name="_gotcha" class="cf-hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            <div class="cf-row">
+              <input type="text" name="name" placeholder="Your name" required maxlength="80" autocomplete="name" />
+              <input type="email" name="email" placeholder="Your email" required maxlength="120" autocomplete="email" />
+            </div>
+            <textarea name="message" rows="4" placeholder="Your message — internships, collaborations, or just a hello 👋" required maxlength="2000"></textarea>
+            <button type="submit" class="btn btn-primary" id="cfSubmit">Send message ✨</button>
+            <p class="cf-note">goes straight to my inbox — no signup needed</p>
+          </form>
           <div class="hero-socials center">
             <a href="https://github.com/OmkarSolat-17" target="_blank" rel="noopener" aria-label="GitHub" class="soc">
               <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.35.78 1.04.78 2.1v3.12c0 .3.21.66.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
@@ -692,9 +725,59 @@
 
   <footer class="footer">
     <p>© <span id="year">2026</span> Omkar Solat · All rights reserved.</p>
+    <p class="footer-meta">
+      <span id="istClock" title="My local time (IST)">--:--:-- IST</span>
+      <span class="footer-sep">·</span>
+      <span class="cmdk-hint">press <b>Ctrl K</b> / <b>⌘ K</b> to jump anywhere</span>
+      <span class="footer-sep">·</span>
+      <span title="Try the Konami code 😉">⬆⬇⬆⬇</span>
+    </p>
   </footer>
 
   <button id="toTop" class="back-to-top" aria-label="Back to top">↑</button>
+
+  <!-- ============ ASK-OMKAR AI WIDGET (local knowledge base) ============ -->
+  <button id="chatFab" class="chat-fab" aria-label="Open Ask-Omkar AI assistant">
+    <span aria-hidden="true">🤖</span>
+    <span class="chat-fab-ring" aria-hidden="true"></span>
+  </button>
+  <div id="chatPanel" class="chat-panel" role="dialog" aria-label="Ask Omkar AI" hidden>
+    <div class="chat-head">
+      <span class="chat-bot-avatar" aria-hidden="true">🤖</span>
+      <div class="chat-head-txt">
+        <b>Ask Omkar AI</b>
+        <small>local · instant · zero cloud</small>
+      </div>
+      <button id="chatClose" class="chat-x" aria-label="Close chat">✕</button>
+    </div>
+    <div class="chat-body" id="chatBody" aria-live="polite"></div>
+    <div class="chat-quick" id="chatQuick" aria-label="Suggested questions"></div>
+    <form class="chat-input" id="chatForm">
+      <input id="chatText" type="text" placeholder="Ask about projects, skills, certs…" autocomplete="off" maxlength="200" />
+      <button type="submit" aria-label="Send message">➤</button>
+    </form>
+  </div>
+
+  <!-- ============ COMMAND PALETTE (Ctrl/⌘ + K) ============ -->
+  <div id="cmdk" class="cmdk-overlay" hidden>
+    <div class="cmdk-box" role="dialog" aria-label="Command palette">
+      <input id="cmdkInput" class="cmdk-input" type="text" placeholder="Jump to a section, project, or action…" autocomplete="off" spellcheck="false" />
+      <ul class="cmdk-list" id="cmdkList" role="listbox"></ul>
+      <div class="cmdk-foot"><span>↑↓ navigate</span><span>↵ open</span><span>esc close</span></div>
+    </div>
+  </div>
+
+  <!-- ============ PROJECT CASE-STUDY MODAL ============ -->
+  <div id="csModal" class="cs-overlay" hidden>
+    <div class="cs-box" role="dialog" aria-modal="true" aria-label="Project case study">
+      <button class="cs-x" id="csClose" aria-label="Close case study">✕</button>
+      <div id="csContent"></div>
+    </div>
+  </div>
+
+  <!-- Konami party-mode rainbow veil -->
+  <div class="party-veil" aria-hidden="true"></div>
+
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script src="script.js" defer></script>
