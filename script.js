@@ -952,7 +952,7 @@
           { transform: "translate(-50%, -50%) scale(0)", opacity: 0.85 },
           { transform: "translate(-50%, -50%) scale(1)", opacity: 0 },
         ],
-        { duration: 880, easing: "cubic-bezier(.22, 1, .36, 1)", fill: "forwards" }
+        { duration: 1150, easing: "cubic-bezier(.22, 1, .36, 1)", fill: "forwards" }
       );
       const drop = () => { try { ring.remove(); } catch (err) { /* noop */ } };
       ringAnim.finished.then(drop).catch(drop);
@@ -965,7 +965,7 @@
         setTimeout(() => {
           root.classList.remove("theme-transitioning");
           animating = false;
-        }, 620);
+        }, 980);
       });
     }
 
