@@ -1052,15 +1052,6 @@ body[data-theme="light"] .menu-toggle {
   text-align: center;
   transition: all 0.3s ease;
 }
-.cert-card::before {
-  content: "";
-  position: absolute; top: 0; left: -80%;
-  width: 60%; height: 100%;
-  background: linear-gradient(105deg, transparent, rgba(255, 255, 255, 0.09), transparent);
-  transform: skewX(-20deg);
-  transition: left 0.6s ease;
-}
-.cert-card:hover::before { left: 130%; }
 .cert-card:hover {
   transform: translateY(-6px);
   border-color: rgba(34, 211, 238, 0.5);
@@ -1870,3 +1861,83 @@ body[data-theme="light"] .cs-box,
 body[data-theme="light"] .chat-panel { box-shadow: 0 30px 90px rgba(25, 35, 70, 0.32); }
 body[data-theme="light"] ::selection { background: rgba(124, 58, 237, 0.22); }
 body[data-theme="light"] .tl-card li::before { color: var(--cyan); }
+
+/* ---------- AMBIENT CARD TINTS (the contact-card effect, everywhere) ---------- */
+:root {
+  --tint-cyan: rgba(34, 211, 238, 0.10);
+  --tint-violet: rgba(139, 92, 246, 0.10);
+  --tint-pink: rgba(236, 72, 153, 0.10);
+  --tint-green: rgba(52, 211, 153, 0.10);
+}
+body[data-theme="light"] {
+  --tint-cyan: rgba(8, 145, 178, 0.17);
+  --tint-violet: rgba(124, 58, 237, 0.16);
+  --tint-pink: rgba(219, 39, 119, 0.15);
+  --tint-green: rgba(5, 150, 105, 0.15);
+}
+
+.tl-card, .skill-card, .proj-card, .j-card, .cert-card, .fact, .achv { position: relative; }
+.fact, .achv, .lc-card { overflow: hidden; }
+.lc-card { position: relative; }
+
+.tl-card::before, .skill-card::before, .proj-card::before, .j-card::before,
+.cert-card::before, .lc-card::before, .fact::before, .achv::before, .about-quote::before {
+  content: "";
+  position: absolute; inset: -60%;
+  background: conic-gradient(from 0deg,
+    transparent 0deg, var(--tint-cyan) 110deg, transparent 220deg,
+    var(--tint-violet) 300deg, transparent 360deg);
+  animation: spin 18s linear infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* card content always paints above its tint layer */
+.tl-card > *, .skill-card > *, .proj-card > *, .j-card > *, .cert-card > *,
+.lc-card > *, .fact > *, .achv > *, .about-quote > * { position: relative; z-index: 1; }
+
+/* per-section hue + rhythm so the page doesn't pulse in unison */
+.tl-card::before {
+  background: conic-gradient(from 0deg, transparent 0deg, var(--tint-cyan) 110deg, transparent 220deg, var(--tint-violet) 300deg, transparent 360deg);
+  animation-duration: 17s;
+}
+.skill-card::before {
+  background: conic-gradient(from 90deg, transparent 0deg, var(--tint-violet) 110deg, transparent 220deg, var(--tint-pink) 300deg, transparent 360deg);
+  animation-duration: 20s;
+  animation-direction: reverse;
+  animation-delay: -4s;
+}
+.proj-card::before {
+  background: conic-gradient(from 0deg, transparent 0deg, color-mix(in srgb, var(--c1) 11%, transparent) 110deg, transparent 220deg, color-mix(in srgb, var(--c2) 9%, transparent) 300deg, transparent 360deg);
+  animation-duration: 16s;
+  animation-delay: -8s;
+}
+.j-card::before {
+  background: conic-gradient(from 180deg, transparent 0deg, var(--tint-green) 110deg, transparent 220deg, var(--tint-cyan) 300deg, transparent 360deg);
+  animation-duration: 22s;
+  animation-direction: reverse;
+  animation-delay: -6s;
+}
+.cert-card::before {
+  background: conic-gradient(from 45deg, transparent 0deg, var(--tint-violet) 110deg, transparent 220deg, var(--tint-cyan) 300deg, transparent 360deg);
+  animation-duration: 19s;
+  animation-delay: -2s;
+}
+.lc-card::before {
+  background: conic-gradient(from 0deg, transparent 0deg, rgba(34, 211, 238, 0.09) 110deg, transparent 220deg, rgba(139, 92, 246, 0.09) 300deg, transparent 360deg);
+  animation-duration: 21s;
+  animation-direction: reverse;
+}
+.fact::before {
+  background: conic-gradient(from 0deg, transparent 0deg, var(--tint-cyan) 110deg, transparent 220deg, var(--tint-green) 300deg, transparent 360deg);
+  animation-duration: 24s;
+}
+.achv::before {
+  background: conic-gradient(from 120deg, transparent 0deg, var(--tint-pink) 110deg, transparent 220deg, var(--tint-violet) 300deg, transparent 360deg);
+  animation-duration: 23s;
+  animation-delay: -5s;
+}
+.about-quote::before {
+  background: conic-gradient(from 270deg, transparent 0deg, var(--tint-violet) 110deg, transparent 220deg, var(--tint-pink) 300deg, transparent 360deg);
+  animation-duration: 26s;
+}
