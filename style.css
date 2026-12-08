@@ -1862,82 +1862,75 @@ body[data-theme="light"] .chat-panel { box-shadow: 0 30px 90px rgba(25, 35, 70, 
 body[data-theme="light"] ::selection { background: rgba(124, 58, 237, 0.22); }
 body[data-theme="light"] .tl-card li::before { color: var(--cyan); }
 
-/* ---------- AMBIENT CARD TINTS (the contact-card effect, everywhere) ---------- */
+/* ---------- CONTAINED AMBIENT CARD TINTS ----------
+   Full-card radial washes drift instead of rotating an oversized rectangle.
+   Every overlay is exactly the size of its rounded card and clipped inside it. */
 :root {
-  --tint-cyan: rgba(34, 211, 238, 0.10);
-  --tint-violet: rgba(139, 92, 246, 0.10);
-  --tint-pink: rgba(236, 72, 153, 0.10);
-  --tint-green: rgba(52, 211, 153, 0.10);
+  --tint-cyan: rgba(34, 211, 238, .085);
+  --tint-violet: rgba(139, 92, 246, .085);
+  --tint-pink: rgba(236, 72, 153, .085);
+  --tint-green: rgba(52, 211, 153, .085);
 }
 body[data-theme="light"] {
-  --tint-cyan: rgba(8, 145, 178, 0.17);
-  --tint-violet: rgba(124, 58, 237, 0.16);
-  --tint-pink: rgba(219, 39, 119, 0.15);
-  --tint-green: rgba(5, 150, 105, 0.15);
+  --tint-cyan: rgba(8, 145, 178, .14);
+  --tint-violet: rgba(124, 58, 237, .13);
+  --tint-pink: rgba(219, 39, 119, .125);
+  --tint-green: rgba(5, 150, 105, .125);
 }
 
-.tl-card, .skill-card, .proj-card, .j-card, .cert-card, .fact, .achv { position: relative; }
-.fact, .achv, .lc-card { overflow: hidden; }
-.lc-card { position: relative; }
-
+/* Clipping includes the quote (previously missed) and every other surface. */
+.tl-card, .skill-card, .proj-card, .j-card, .cert-card,
+.fact, .achv, .about-quote, .lc-card {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
 .tl-card::before, .skill-card::before, .proj-card::before, .j-card::before,
-.cert-card::before, .lc-card::before, .fact::before, .achv::before, .about-quote::before {
+.cert-card::before, .fact::before, .achv::before, .about-quote::before, .lc-card::before {
   content: "";
-  position: absolute; inset: -60%;
-  background: conic-gradient(from 0deg,
-    transparent 0deg, var(--tint-cyan) 110deg, transparent 220deg,
-    var(--tint-violet) 300deg, transparent 360deg);
-  animation: spin 18s linear infinite;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-image:
+    radial-gradient(ellipse at center, var(--wash-one, var(--tint-cyan)) 0%, transparent 72%),
+    radial-gradient(ellipse at center, var(--wash-two, var(--tint-violet)) 0%, transparent 72%);
+  background-size: 145% 145%, 145% 145%;
+  background-position: 0% 0%, 100% 100%;
+  background-repeat: no-repeat;
+  animation: ambientDrift var(--wash-speed, 20s) ease-in-out infinite alternate;
   pointer-events: none;
   z-index: 0;
 }
-
-/* card content always paints above its tint layer */
+@keyframes ambientDrift {
+  to { background-position: 100% 85%, 0% 15%; }
+}
+/* Lift content above wash without removing any native card backgrounds. */
 .tl-card > *, .skill-card > *, .proj-card > *, .j-card > *, .cert-card > *,
-.lc-card > *, .fact > *, .achv > *, .about-quote > * { position: relative; z-index: 1; }
+.fact > *, .achv > *, .about-quote > *, .lc-card > * {
+  position: relative;
+  z-index: 1;
+}
 
-/* per-section hue + rhythm so the page doesn't pulse in unison */
-.tl-card::before {
-  background: conic-gradient(from 0deg, transparent 0deg, var(--tint-cyan) 110deg, transparent 220deg, var(--tint-violet) 300deg, transparent 360deg);
-  animation-duration: 17s;
+.tl-card { --wash-one: var(--tint-cyan); --wash-two: var(--tint-violet); --wash-speed: 19s; }
+.skill-card { --wash-one: var(--tint-violet); --wash-two: var(--tint-pink); --wash-speed: 24s; }
+.proj-card {
+  --wash-one: color-mix(in srgb, var(--c1) 9%, transparent);
+  --wash-two: color-mix(in srgb, var(--c2) 7%, transparent);
+  --wash-speed: 21s;
 }
-.skill-card::before {
-  background: conic-gradient(from 90deg, transparent 0deg, var(--tint-violet) 110deg, transparent 220deg, var(--tint-pink) 300deg, transparent 360deg);
-  animation-duration: 20s;
-  animation-direction: reverse;
-  animation-delay: -4s;
+.j-card { --wash-one: var(--tint-green); --wash-two: var(--tint-cyan); --wash-speed: 25s; }
+.cert-card { --wash-one: var(--tint-violet); --wash-two: var(--tint-cyan); --wash-speed: 23s; }
+.fact { --wash-one: var(--tint-cyan); --wash-two: var(--tint-green); --wash-speed: 27s; }
+.achv { --wash-one: var(--tint-pink); --wash-two: var(--tint-violet); --wash-speed: 26s; }
+.about-quote { --wash-one: var(--tint-violet); --wash-two: var(--tint-pink); --wash-speed: 28s; }
+/* Keep the LeetCode banner dark in both themes; do not inherit light tints. */
+.lc-card {
+  --wash-one: rgba(34, 211, 238, .075);
+  --wash-two: rgba(139, 92, 246, .075);
+  --wash-speed: 25s;
 }
-.proj-card::before {
-  background: conic-gradient(from 0deg, transparent 0deg, color-mix(in srgb, var(--c1) 11%, transparent) 110deg, transparent 220deg, color-mix(in srgb, var(--c2) 9%, transparent) 300deg, transparent 360deg);
-  animation-duration: 16s;
-  animation-delay: -8s;
-}
-.j-card::before {
-  background: conic-gradient(from 180deg, transparent 0deg, var(--tint-green) 110deg, transparent 220deg, var(--tint-cyan) 300deg, transparent 360deg);
-  animation-duration: 22s;
-  animation-direction: reverse;
-  animation-delay: -6s;
-}
-.cert-card::before {
-  background: conic-gradient(from 45deg, transparent 0deg, var(--tint-violet) 110deg, transparent 220deg, var(--tint-cyan) 300deg, transparent 360deg);
-  animation-duration: 19s;
-  animation-delay: -2s;
-}
-.lc-card::before {
-  background: conic-gradient(from 0deg, transparent 0deg, rgba(34, 211, 238, 0.09) 110deg, transparent 220deg, rgba(139, 92, 246, 0.09) 300deg, transparent 360deg);
-  animation-duration: 21s;
-  animation-direction: reverse;
-}
-.fact::before {
-  background: conic-gradient(from 0deg, transparent 0deg, var(--tint-cyan) 110deg, transparent 220deg, var(--tint-green) 300deg, transparent 360deg);
-  animation-duration: 24s;
-}
-.achv::before {
-  background: conic-gradient(from 120deg, transparent 0deg, var(--tint-pink) 110deg, transparent 220deg, var(--tint-violet) 300deg, transparent 360deg);
-  animation-duration: 23s;
-  animation-delay: -5s;
-}
-.about-quote::before {
-  background: conic-gradient(from 270deg, transparent 0deg, var(--tint-violet) 110deg, transparent 220deg, var(--tint-pink) 300deg, transparent 360deg);
-  animation-duration: 26s;
+@media (prefers-reduced-motion: reduce) {
+  .tl-card::before, .skill-card::before, .proj-card::before, .j-card::before,
+  .cert-card::before, .fact::before, .achv::before, .about-quote::before,
+  .lc-card::before { animation: none; }
 }
