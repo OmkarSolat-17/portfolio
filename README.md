@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/og-banner.png" alt="Omkar Solat — AI/ML Engineer in the Making" width="100%">
+<img src="assets/og-banner.jpg" alt="Omkar Solat — AI/ML Engineer in the Making" width="100%">
 
 # 🚀 Omkar Solat — Portfolio
 
@@ -24,12 +24,17 @@ no UI libraries. Every animation is hand-rolled with vanilla HTML, CSS and JavaS
 |---|---|
 | 🌌 **Neural-net hero** | Interactive particle-network canvas that reacts to the mouse |
 | 🪐 **Draggable skill orbits** | 12 skill chips orbit the profile photo — drag any chip to a new angle & distance and it keeps orbiting there (double-tap resets) |
+| 🛰️ **Avatar HUD** | Radar sweep, targeting rings, scanline & lens flare — click the avatar for an energy shockwave through the constellation |
+| 🤖 **"Ask Omkar" AI widget** | Floating assistant answering questions about projects, skills & certs — runs 100% in the browser, zero cloud |
+| ⌨️ **Command palette** | `Ctrl/⌘ + K` fuzzy-search palette to jump anywhere or run actions |
+| 📖 **Case-study modals** | Click any project card for problem → solution → impact |
 | 🖱️ **Custom cursor** | Dot + trailing ring that expands over interactive elements (auto-disabled on touch devices) |
-| 📊 **Animated stats** | Count-up counters for projects, PRs, tests, hackathon hours |
+| 🌗 **Light / dark theme** | Animated theme toggle, preference remembered |
+| 📊 **Animated stats** | Count-up counters + live GitHub & LeetCode stat cards |
+| ✉️ **Contact form** | Works via mail app out of the box; instant delivery with a free Web3Forms key |
+| 🎉 **Easter eggs** | Konami code (↑↑↓↓←→←→ BA) & confetti on email copy |
 | 📜 **Clickable certificates** | Every credential card opens its certificate |
-| 🧭 **Scroll experience** | Scroll-reveal sections, active-nav tracking, progress bar, smooth anchors |
-| 🃏 **3D tilt cards** | Project & skill cards tilt toward the cursor with a glare highlight |
-| 📱 **Responsive + accessible** | Mobile nav, `prefers-reduced-motion` support, semantic HTML, JSON-LD |
+| 📱 **Responsive + accessible** | Mobile nav, `prefers-reduced-motion` support, semantic HTML, JSON-LD, custom 404 |
 
 ## 🛠️ Built with
 
@@ -45,10 +50,11 @@ portfolio/
 ├── index.html
 ├── style.css
 ├── script.js
+├── 404.html                 # custom "signal lost" error page
 ├── DEPLOY.md                # maintenance checklist
 └── assets/
     ├── profile.jpg          # hero avatar
-    ├── og-banner.png        # social-share banner (1200×630)
+    ├── og-banner.jpg        # social-share banner (1200×630, optimized)
     ├── Omkar_Solat_Resume.pdf
     └── certs/               # certificate PDFs (one per credential card)
 ```
