@@ -1,81 +1,77 @@
-# 🚀 Deploy Guide — Omkar's Portfolio v2
+# 🚀 Deploy Guide — Omkar's Portfolio v3
 
-## Step 1 — Upload the files
-Copy these into your `portfolio` repo (the GitHub Pages repo):
+> **Good news: there are NO placeholders left.** Your résumé, photo and all six
+> certificates in this package are the real files (verified). This guide covers
+> the one-command deploy, the single optional API key, and the post-deploy checklist.
 
-| File / folder | Action |
-|---|---|
-| `index.html` | **overwrite** |
-| `style.css` | **overwrite** |
-| `script.js` | **overwrite** |
-| `assets/certs/` (6 placeholder PDFs) | **upload** — then replace with real certs (Step 2) |
-| `assets/og-banner.png` | **upload** — social-share banner |
+## Step 1 — Publish (one command)
+This package is a **full git clone of your GitHub repo** — all 8 of your commits
+are preserved, with the v3 upgrade added on top (tagged `v3.0`).
 
-⚠️ **Do NOT delete the existing `assets/` folder** — your real `assets/profile.jpg`
-and `assets/Omkar_Solat_Resume.pdf` live there and the site links to them.
-
-Local-only: `preview.html` (single-file test page — gitignored, never upload it).
-
-## Step 2 — Certificates
-The site links to `assets/certs/…`. Placeholder PDFs are included so nothing 404s —
-**overwrite each one with your real certificate** (keep the filename):
-
-| Card | File in `assets/certs/` |
-|---|---|
-| IBM AI Engineering | `ibm-ai-engineering.pdf` |
-| Machine Learning Specialization | `ml-specialization.pdf` |
-| Microsoft Azure AI | `azure-ai.pdf` |
-| MLOps Deployment | `mlops-deployment.pdf` |
-| Google AI Essentials | `google-ai-essentials.pdf` |
-| CodeAlpha AI/ML Internship | `codealpha-internship.pdf` |
-
-**Official credential link stronger than a PDF?** Replace the card's `href` in `index.html`
-with your Credly/Coursera URL. Drive PDFs: set sharing to *Anyone with the link → Viewer* first.
-
-## Step 3 — Résumé
-All résumé buttons point to `assets/Omkar_Solat_Resume.pdf`, which already exists in your repo.
-Renamed it? Update the 3 links (search `Omkar_Solat_Resume` in `index.html`).
-
-## Step 4 — Commit & verify
-1. Commit + push → GitHub Pages redeploys (~1 min)
-2. Open `https://omkarsolat-17.github.io/portfolio/` in a private window
-3. Click every certificate card + résumé button — each should open a real document
-4. Paste the site URL into a WhatsApp/LinkedIn draft — the OG banner should unfurl
-5. Check the GitHub stat cards render in About (they need internet; they hide themselves if the service is down)
-6. Check mobile view (chips stay draggable by touch)
-
-## What's wired in already
-- ✅ **Live demo buttons** — Vaani → `vaani-voice-learning-assistant.vercel.app`, MargDarshak-AI → `marg-darshak-ai.vercel.app` (auto-pulled from your repo homepages)
-- ✅ **OG banner** — `assets/og-banner.png`, linked in `og:image` + `twitter:*` meta tags
-- ✅ **GitHub stats cards** — same services/theme as your profile README (tokyonight)
-- ✅ **Writing section** — MyBloggy + LeetCode-Daily + a "coming soon" deep-dives card
-
-## Optional — custom domain (e.g. `omkarsolat.dev`)
-1. Buy the domain (Namecheap/Cloudflare/GoDaddy — ~₹800–1200/yr for `.dev`/`.me`)
-2. In the `portfolio` repo: **Settings → Pages → Custom domain** → enter it → Save
-   (this creates a `CNAME` file in the repo automatically)
-3. At your DNS provider add:
-   - `A` records for the apex domain → `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
-   - `CNAME` record `www` → `omkarsolat-17.github.io`
-4. Wait for DNS check to pass, then tick **Enforce HTTPS**
-5. Update `og:url` / `canonical` in `index.html` to the new domain
-
-## Future upgrade ideas
-- Real posts in the Writing "coming soon" card when you publish deep-dives
-- A guestbook or contact form (Formspree/Google Forms) if you want structured inquiries
-- Lighthouse pass for a final performance polish
-## Git — this zip builds on your real repo history
-The `.git` folder here is a **full clone of your GitHub repo** — all 8 of your commits
-are preserved — with this upgrade added on top as new commits (tagged `v3.0`).
-
-Push it normally — **no force needed**:
 ```bash
 cd omkar-portfolio-v2
 git push origin main --tags
 ```
-Your repo keeps its history; the new commits land on top. Pages redeploys automatically.
 
-Highlights of what this update adds (see commit messages for details):
-- Ask-Omkar AI chat widget · ⌘K command palette · case-study modals
-- Light/dark theme · ringed-planet hero · contact form · live LeetCode card
-- 404 page · SEO (robots + sitemap) · hero preload · optimized OG banner
+No force flag, nothing overwritten — the new commits simply land on top and
+GitHub Pages redeploys automatically (~1 min).
+
+> Prefer the web-UI route? Upload `index.html`, `style.css`, `script.js`,
+> `404.html`, `robots.txt`, `sitemap.xml`, `README.md`, `DEPLOY.md` and the
+> `assets/` folder instead — same result. (`preview.html` is a local-only test
+> file and is gitignored — never upload it.)
+
+## Step 2 — The ONE optional API: contact form (Web3Forms)
+The contact form **works right now** in fallback mode (opens the visitor's mail
+app, pre-filled). For instant in-page delivery to your inbox:
+
+1. Go to **web3forms.com** → enter your email → receive a free access key (~60 seconds)
+2. In `script.js`, find the contact-form section and change:
+   ```js
+   const KEY = "";   →   const KEY = "your-key-here";
+   ```
+
+That's the **only** key/account in the entire site. The Ask-Omkar AI chatbot,
+⌘K palette, certificates, theme and stats all run with zero cloud services.
+
+## Step 3 — Already done for you (nothing to replace)
+| Item | Status |
+|---|---|
+| `assets/Omkar_Solat_Resume.pdf` | ✅ your real résumé |
+| `assets/profile.jpg` | ✅ your real photo |
+| Azure AI + CodeAlpha cert cards | ✅ open the real PDFs from `assets/certs/` |
+| ML Spec / IBM / Google AI Essentials / MLOps cards | ✅ open your verified Google Drive links |
+| `assets/og-banner.jpg` | ✅ optimized 96 KB social banner (meta tags updated) |
+| `robots.txt` + `sitemap.xml` | ✅ SEO ready for GitHub Pages |
+| `404.html` | ✅ served automatically on broken links |
+| LeetCode card | ✅ live API on the deployed site; shows cached stats offline |
+
+Optional (someday, not required): swap the 4 Drive links for official Credly /
+Coursera credential URLs if you get them.
+
+## Step 4 — Verify after deploy
+1. Open `https://omkarsolat-17.github.io/portfolio/` in a private window
+2. Click every certificate card + résumé button — each opens a real document
+3. Submit the contact form (mail app opens → that's fallback mode; add the
+   Web3Forms key for instant delivery)
+4. Try `Ctrl/⌘ + K` (palette) → search "trishul" → Enter opens the case study
+5. Chat with the 🤖 widget · toggle the theme (circular reveal) · drag skill
+   chips around the planet · Konami code: ↑ ↑ ↓ ↓ ← → ← → B A
+6. GitHub + LeetCode stat cards render in About (LeetCode = live data here)
+7. Visit a broken URL like `/xyz` — the custom 404 appears
+8. Paste the site URL into a WhatsApp/LinkedIn draft — OG banner unfurls
+9. Check mobile view (chips stay draggable by touch)
+
+## Optional — custom domain (e.g. `omkarsolat.dev`)
+1. Buy the domain (Namecheap/Cloudflare/GoDaddy — ~₹800–1200/yr for `.dev`/`.me`)
+2. Repo **Settings → Pages → Custom domain** → enter it → Save (creates a `CNAME` file)
+3. At your DNS provider add:
+   - `A` records (apex) → `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
+   - `CNAME` record `www` → `omkarsolat-17.github.io`
+4. Wait for the DNS check, tick **Enforce HTTPS**
+5. Update `og:url` / `canonical` / `sitemap.xml` to the new domain
+
+## Future upgrade ideas
+- Testimonials (2–3 short quotes — biggest credibility win)
+- Demo GIF/video for Trishul UGV or Vaani in the featured cards
+- Lighthouse pass on the live site for a final performance polish
