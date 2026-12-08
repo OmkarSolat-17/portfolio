@@ -585,24 +585,6 @@ body[data-theme="light"] .menu-toggle {
 }
 
 /* floating achievement badges */
-.float-badge {
-  position: absolute; z-index: 3;
-  font-family: var(--mono); font-size: 0.7rem;
-  padding: 0.5rem 0.9rem; border-radius: 12px;
-  background: rgba(10, 14, 31, 0.88);
-  border: 1px solid var(--line);
-  color: var(--txt);
-  white-space: nowrap;
-  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
-  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.5);
-  transition: border-color 0.3s ease, box-shadow 0.3s ease;
-}
-.float-badge:hover { border-color: var(--cyan); box-shadow: 0 0 22px rgba(34, 211, 238, 0.35); }
-.fb2 { bottom: 4%; left: -5%; animation: floatY 6.5s ease-in-out infinite reverse; }
-@keyframes floatY {
-  0%, 100% { transform: translateY(0); }
-  50%      { transform: translateY(-10px); }
-}
 
 /* hero stats strip */
 
@@ -1221,7 +1203,6 @@ body[data-theme="light"] .menu-toggle {
   .proj-visual { min-height: 170px; }
   .orbit-stage { width: min(330px, 96%); }
   .orb-chip { font-size: 0.64rem; padding: 0.35rem 0.65rem; }
-  .float-badge { display: none; }
   .about-facts { grid-template-columns: 1fr; }
   .j-steps { grid-template-columns: 1fr; }
   .j-card { height: auto; }
@@ -1330,7 +1311,6 @@ body[data-theme="light"] .grid-overlay {
 body[data-theme="light"] .navbar.scrolled { background: rgba(238, 241, 248, .82); }
 body[data-theme="light"] .nav-menu { background: rgba(238, 241, 248, .97); }
 body[data-theme="light"] .orb-chip { background: rgba(255, 255, 255, .95); box-shadow: 0 4px 16px rgba(30, 40, 80, .15); }
-body[data-theme="light"] .float-badge { background: rgba(255, 255, 255, .92); }
 body[data-theme="light"] .j-dot { background: #fff; }
 body[data-theme="light"] .back-to-top { background: rgba(255, 255, 255, .9); }
 body[data-theme="light"] .toast { background: rgba(255, 255, 255, .97); border-color: rgba(8, 145, 178, .5); }
@@ -1711,67 +1691,35 @@ body.party .party-veil { opacity: 1; animation: partyHue 2.4s linear infinite; }
 body[data-theme="light"] .orbit-ellipse { border-color: rgba(13, 20, 40, .20); }
 body[data-theme="light"] .orbit-ellipse.e2 { border-color: rgba(13, 20, 40, .11); }
 
-/* ---------- THEME SWITCH: cinematic click-point reveal ---------- */
+/* ---------- THEME SWITCH: global color cross-fade + click ring ---------- */
 
-/* Global color tween: every element eases its colours across the swap so
-   nothing snaps — the circular wipe plays on top of this smooth transition.
-   We exclude transforms/animations to avoid interfering with other motion. */
-.theme-transitioning *,
-.theming * {
+/* While switching, every element eases its colors across the swap so nothing
+   snaps. Colors only — transforms/animations of other features untouched. */
+html.theme-transitioning,
+html.theme-transitioning *,
+html.theme-transitioning *::before,
+html.theme-transitioning *::after {
   transition:
-    background-color 480ms cubic-bezier(.22, 1, .36, 1),
-    color            480ms cubic-bezier(.22, 1, .36, 1),
-    border-color     480ms cubic-bezier(.22, 1, .36, 1),
-    box-shadow       480ms cubic-bezier(.22, 1, .36, 1),
-    fill             480ms cubic-bezier(.22, 1, .36, 1),
-    stroke           480ms cubic-bezier(.22, 1, .36, 1) !important;
+    background-color 560ms cubic-bezier(.22, 1, .36, 1),
+    color            560ms cubic-bezier(.22, 1, .36, 1),
+    border-color     560ms cubic-bezier(.22, 1, .36, 1),
+    box-shadow       560ms cubic-bezier(.22, 1, .36, 1),
+    fill             560ms cubic-bezier(.22, 1, .36, 1),
+    stroke           560ms cubic-bezier(.22, 1, .36, 1) !important;
+  transition-delay: 0s !important;
 }
-.theming .cursor-ring,
-.theming .custom-cursor,
-.theming #particles,
-.theming .theme-wipe,
-.theming .theme-wipe * { transition: none !important; }
 
-/* VT layers: let them handle crossfade; our JS keyframes drive the reveal */
-::view-transition { pointer-events: none; }
-::view-transition-old(root),
-::view-transition-new(root) { animation: none; mix-blend-mode: normal; will-change: clip-path, opacity, filter; }
-::view-transition-old(root) { z-index: 1; }
-::view-transition-new(root) { z-index: 2; }
-
-/* The wipe overlay that sits above everything during the switch. It contains
-   two expanding rings, a bright click flash, and an expanding radial veil
-   painted in the *new* theme colours so the reveal always reads correctly. */
-.theme-wipe {
-  position: fixed; inset: 0;
-  z-index: 10000;        /* above cursor / everything */
-  pointer-events: none;
-  overflow: hidden;
-}
-.theme-wipe .tw-ring,
-.theme-wipe .tw-flash,
-.theme-wipe .tw-veil { position: absolute; inset: 0; }
-.theme-wipe .tw-ring {
-  border: 2px solid rgba(34, 211, 238, .9);
-  box-shadow: 0 0 24px rgba(34, 211, 238, .55);
-  clip-path: circle(0px at var(--cx) var(--cy));
-}
-.theme-wipe .tw-ring-2 {
-  border-color: rgba(124, 58, 237, .85);
-  box-shadow: 0 0 28px rgba(124, 58, 237, .5);
-}
-.theme-wipe .tw-flash {
-  position: absolute;
-  width: 260px; height: 260px; border-radius: 50%;
-  left: 0; top: 0;
-  background: radial-gradient(circle, rgba(34, 211, 238, .95) 0%, rgba(124, 58, 237, .55) 35%, transparent 70%);
-  mix-blend-mode: screen;
-  filter: blur(6px);
+/* Expanding ring from the click point — a non-covering accent wave */
+.theme-ring {
+  position: fixed; left: 0; top: 0; z-index: 299;
+  pointer-events: none; border-radius: 50%;
+  border: 2px solid rgba(34, 211, 238, 0.5);
+  box-shadow: 0 0 44px rgba(34, 211, 238, 0.22), inset 0 0 44px rgba(139, 92, 246, 0.16);
   will-change: transform, opacity;
 }
-.theme-wipe .tw-veil {
-  /* background injected from JS per target theme */
-  will-change: clip-path, opacity;
+body[data-theme="light"] .theme-ring {
+  border-color: rgba(124, 58, 237, 0.4);
+  box-shadow: 0 0 44px rgba(124, 58, 237, 0.18), inset 0 0 44px rgba(8, 145, 178, 0.14);
 }
 
 /* Spin the whole toggle while switching for snappy feedback */
@@ -1785,27 +1733,20 @@ body[data-theme="light"] .orbit-ellipse.e2 { border-color: rgba(13, 20, 40, .11)
 /* ---------- LIVE LEETCODE CARD (crisp HTML, replaces blurry image) ---------- */
 .lc-card {
   justify-self: center;
-  display: flex; flex-direction: column; gap: 14px;
+  display: flex; flex-direction: row; align-items: center; gap: 16px;
   background: var(--panel);
   border: 1px solid var(--line);
   border-radius: 14px;
-  padding: 16px 20px;
-  min-height: 170px;
+  padding: 12px 18px;
+  height: 170px;               /* matches the GitHub stat image tiles */
+  box-sizing: border-box;
   -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
   transition: border-color .3s ease, box-shadow .3s ease;
 }
 .lc-card:hover { border-color: rgba(34, 211, 238, 0.5); box-shadow: var(--shadow-glow); }
-.lc-head { display: flex; align-items: center; gap: 10px; }
-.lc-avatar {
-  width: 34px; height: 34px; border-radius: 10px;
-  background: linear-gradient(135deg, var(--cyan), var(--violet));
-  display: grid; place-items: center; font-size: 1rem;
-}
-.lc-id b { display: block; font-size: .88rem; }
-.lc-id small { font-family: var(--mono); font-size: .64rem; color: var(--muted); }
-.lc-ringwrap { position: relative; width: 108px; align-self: center; }
-.lc-ringwrap svg { width: 108px; height: 108px; transform: rotate(-90deg); }
+.lc-ringwrap { position: relative; width: 84px; height: 84px; flex: 0 0 auto; }
+.lc-ringwrap svg { width: 84px; height: 84px; transform: rotate(-90deg); display: block; }
 .lc-track { fill: none; stroke: var(--line); stroke-width: 8; }
 .lc-prog {
   fill: none; stroke: var(--cyan); stroke-width: 8;
@@ -1819,12 +1760,20 @@ body[data-theme="light"] .orbit-ellipse.e2 { border-color: rgba(13, 20, 40, .11)
   position: absolute; inset: 0;
   display: grid; place-content: center; text-align: center;
 }
-.lc-total b { font-family: var(--mono); font-size: 1.3rem; font-weight: 800; }
-.lc-total span { font-size: .62rem; color: var(--muted); letter-spacing: .08em; }
-.lc-break { display: flex; gap: 10px; }
-.lc-seg { flex: 1; text-align: center; padding: 6px 8px; border-radius: 10px; background: rgba(255,255,255,.05); }
-.lc-seg b { display: block; font-family: var(--mono); font-size: .92rem; }
-.lc-seg span { font-size: .6rem; color: var(--muted); letter-spacing: .08em; }
+.lc-total b { font-family: var(--mono); font-size: 1.02rem; font-weight: 800; }
+.lc-total span { font-size: .56rem; color: var(--muted); letter-spacing: .08em; }
+.lc-info { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.lc-name { font-size: .92rem; display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+.lc-avatar {
+  width: 26px; height: 26px; border-radius: 8px; flex: 0 0 auto;
+  background: linear-gradient(135deg, var(--cyan), var(--violet));
+  display: grid; place-items: center; font-size: .78rem;
+}
+.lc-sub { font-family: var(--mono); font-size: .64rem; color: var(--muted); }
+.lc-break { display: flex; gap: 6px; }
+.lc-seg { flex: 1; text-align: center; padding: 4px 7px; border-radius: 9px; background: rgba(255,255,255,.05); min-width: 54px; }
+.lc-seg b { display: block; font-family: var(--mono); font-size: .85rem; }
+.lc-seg span { font-size: .58rem; color: var(--muted); letter-spacing: .08em; }
 .lc-seg.easy b { color: var(--green); }
 .lc-seg.med b { color: #fbbf24; }
 .lc-seg.hard b { color: var(--pink); }
