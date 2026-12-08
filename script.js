@@ -830,8 +830,6 @@
     const y = document.getElementById("year");
     if (y) y.textContent = String(new Date().getFullYear());
   })();
-})();
-
   /* =====================================================
      13. SHARED HELPERS FOR v3 FEATURES
      ===================================================== */
@@ -1628,3 +1626,4 @@
       }
     });
   })();
+})();
