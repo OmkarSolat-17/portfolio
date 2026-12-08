@@ -1670,11 +1670,76 @@ body.party .party-veil { opacity: 1; animation: partyHue 2.4s linear infinite; }
 body[data-theme="light"] .orbit-ellipse { border-color: rgba(13, 20, 40, .20); }
 body[data-theme="light"] .orbit-ellipse.e2 { border-color: rgba(13, 20, 40, .11); }
 
-/* ---------- THEME SWITCH: view-transition + veil fallback ---------- */
-.theme-veil { position: fixed; inset: 0; z-index: 299; pointer-events: none; }
-::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+/* ---------- THEME SWITCH: cinematic click-point reveal ---------- */
+
+/* Global color tween: every element eases its colours across the swap so
+   nothing snaps — the circular wipe plays on top of this smooth transition.
+   We exclude transforms/animations to avoid interfering with other motion. */
+.theme-transitioning *,
+.theming * {
+  transition:
+    background-color 480ms cubic-bezier(.22, 1, .36, 1),
+    color            480ms cubic-bezier(.22, 1, .36, 1),
+    border-color     480ms cubic-bezier(.22, 1, .36, 1),
+    box-shadow       480ms cubic-bezier(.22, 1, .36, 1),
+    fill             480ms cubic-bezier(.22, 1, .36, 1),
+    stroke           480ms cubic-bezier(.22, 1, .36, 1) !important;
+}
+.theming .cursor-ring,
+.theming .custom-cursor,
+.theming #particles,
+.theming .theme-wipe,
+.theming .theme-wipe * { transition: none !important; }
+
+/* VT layers: let them handle crossfade; our JS keyframes drive the reveal */
+::view-transition { pointer-events: none; }
+::view-transition-old(root),
+::view-transition-new(root) { animation: none; mix-blend-mode: normal; will-change: clip-path, opacity, filter; }
 ::view-transition-old(root) { z-index: 1; }
 ::view-transition-new(root) { z-index: 2; }
+
+/* The wipe overlay that sits above everything during the switch. It contains
+   two expanding rings, a bright click flash, and an expanding radial veil
+   painted in the *new* theme colours so the reveal always reads correctly. */
+.theme-wipe {
+  position: fixed; inset: 0;
+  z-index: 10000;        /* above cursor / everything */
+  pointer-events: none;
+  overflow: hidden;
+}
+.theme-wipe .tw-ring,
+.theme-wipe .tw-flash,
+.theme-wipe .tw-veil { position: absolute; inset: 0; }
+.theme-wipe .tw-ring {
+  border: 2px solid rgba(34, 211, 238, .9);
+  box-shadow: 0 0 24px rgba(34, 211, 238, .55);
+  clip-path: circle(0px at var(--cx) var(--cy));
+}
+.theme-wipe .tw-ring-2 {
+  border-color: rgba(124, 58, 237, .85);
+  box-shadow: 0 0 28px rgba(124, 58, 237, .5);
+}
+.theme-wipe .tw-flash {
+  position: absolute;
+  width: 260px; height: 260px; border-radius: 50%;
+  left: 0; top: 0;
+  background: radial-gradient(circle, rgba(34, 211, 238, .95) 0%, rgba(124, 58, 237, .55) 35%, transparent 70%);
+  mix-blend-mode: screen;
+  filter: blur(6px);
+  will-change: transform, opacity;
+}
+.theme-wipe .tw-veil {
+  /* background injected from JS per target theme */
+  will-change: clip-path, opacity;
+}
+
+/* Spin the whole toggle while switching for snappy feedback */
+.theme-toggle.switching { animation: ttSpin .65s cubic-bezier(.22, 1, .36, 1); }
+@keyframes ttSpin {
+  0%   { transform: rotate(0deg) scale(1); }
+  40%  { transform: rotate(200deg) scale(.92); }
+  100% { transform: rotate(360deg) scale(1); }
+}
 
 /* ---------- LIVE LEETCODE CARD (crisp HTML, replaces blurry image) ---------- */
 .lc-card {

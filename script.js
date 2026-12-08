@@ -908,26 +908,71 @@
       try { localStorage.setItem("os-theme", toLight ? "light" : "dark"); } catch (e) { /* private mode */ }
     }
 
-    // fallback wipe: an expanding veil of the NEW theme color, then swap underneath
-    function veilReveal(x, y, toLight) {
-      const veil = document.createElement("div");
-      veil.className = "theme-veil";
-      veil.style.background = toLight
-        ? "radial-gradient(circle at " + x + "px " + y + "px, #eef1f8 0%, #e3e9f6 55%, #d8e0f0 100%)"
-        : "radial-gradient(circle at " + x + "px " + y + "px, #05070f 0%, #070b18 55%, #0a0e1f 100%)";
-      document.body.appendChild(veil);
+    // Build a ripple + flash + circular reveal (used both inside ViewTransition
+    // and as the veil fallback for browsers without VT / sandboxed iframes)
+    function buildWipe(x, y, toLight) {
       const r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
-      const anim = veil.animate(
-        [
-          { clipPath: "circle(0px at " + x + "px " + y + "px)" },
-          { clipPath: "circle(" + r + "px at " + x + "px " + y + "px)" },
+      // Core color of the new theme at the click point
+      const newBgA = toLight ? "#eef1f8" : "#05070f";
+      const newBgB = toLight ? "#d8e0f0" : "#0a0e1f";
+      const accent = toLight ? "#0891b2" : "#22d3ee";
+      const container = document.createElement("div");
+      container.className = "theme-wipe";
+      container.innerHTML = `
+        <div class="tw-ring tw-ring-1"></div>
+        <div class="tw-ring tw-ring-2"></div>
+        <div class="tw-flash"></div>
+        <div class="tw-veil"></div>
+      `;
+      const [r1, r2, flash, veil] = container.children;
+      [r1, r2].forEach(el => { el.style.setProperty("--cx", x + "px"); el.style.setProperty("--cy", y + "px"); });
+      flash.style.left = x + "px"; flash.style.top = y + "px";
+      // veil = expanding new-theme radial
+      veil.style.background = `radial-gradient(circle at ${x}px ${y}px, ${newBgA} 0%, ${newBgA} 35%, ${newBgB} 100%)`;
+      const maxR = r + 40;
+      const keyframes = (k) => ({
+        r1: [
+          { clipPath: "circle(0px at var(--cx) var(--cy))", opacity: .9 },
+          { clipPath: `circle(${maxR * .55}px at var(--cx) var(--cy))`, opacity: 0 }
         ],
-        { duration: 640, easing: "cubic-bezier(.4, 0, .2, 1)" }
-      );
-      anim.onfinish = () => {
-        applyTheme(toLight);
-        setTimeout(() => veil.remove(), 80);
-      };
+        r2: [
+          { clipPath: "circle(0px at var(--cx) var(--cy))", opacity: .7 },
+          { clipPath: `circle(${maxR}px at var(--cx) var(--cy))`, opacity: 0 }
+        ],
+        flash: [
+          { transform: "translate(-50%, -50%) scale(0)", opacity: .9 },
+          { transform: "translate(-50%, -50%) scale(1)", opacity: 0 }
+        ],
+        veil: [
+          { clipPath: "circle(0px at " + x + "px " + y + "px)", opacity: 1 },
+          { clipPath: `circle(${maxR}px at ${x}px ${y}px)`, opacity: 1, offset: .72 },
+          { clipPath: `circle(${maxR}px at ${x}px ${y}px)`, opacity: 0 }
+        ],
+      }[k]);
+      const opts = (dur, delay = 0) => ({ duration: dur, delay, easing: "cubic-bezier(.22, 1, .36, 1)", fill: "forwards" });
+      const animations = [
+        r1.animate(keyframes("r1"), opts(680)),
+        r2.animate(keyframes("r2"), opts(820, 60)),
+        flash.animate(keyframes("flash"), opts(520)),
+        veil.animate(keyframes("veil"), opts(980)),
+      ];
+      return { container, animations, totalDuration: 1000 };
+    }
+
+    function runWipe(x, y, toLight) {
+      const { container, animations, totalDuration } = buildWipe(x, y, toLight);
+      document.documentElement.classList.add("theming", "theme-transitioning");
+      document.body.appendChild(container);
+      // swap theme roughly when the wipe edge reaches the viewport corners
+      const swapAt = 460;
+      setTimeout(() => applyTheme(toLight), swapAt);
+      // remove after everything settles
+      Promise.all(animations.map(a => a.finished)).then(() => {
+        container.animate({ opacity: [1, 0] }, { duration: 180, easing: "ease" }).finished.finally(() => {
+          container.remove();
+          document.documentElement.classList.remove("theming", "theme-transitioning");
+        });
+      });
     }
 
     function switchTheme(e) {
@@ -935,38 +980,53 @@
       const x = (e && e.clientX) || innerWidth - 64;
       const y = (e && e.clientY) || 40;
       toast(toLight ? "\u2600\uFE0F light mode on" : "\uD83C\uDF19 dark mode on");
+      // spin the toggle icon for feedback
+      if (btn) { btn.classList.add("switching"); setTimeout(() => btn.classList.remove("switching"), 700); }
 
-      if (prefersReduced) {
-        applyTheme(toLight);
-        return;
-      }
-      // startViewTransition THROWS inside sandboxed / cross-origin iframes,
-      // so guard it and fall back to the veil wipe on any failure.
+      if (prefersReduced) { applyTheme(toLight); return; }
+
+      // Prefer the View Transitions API for a proper crossfade + clip reveal.
+      // The click-point ripple runs as a real DOM overlay so it stays visible
+      // regardless of VT layer handling.
       let usedVT = false;
+      let wipe = null;
       try {
         if (document.startViewTransition) {
+          // Build the ripple/flash overlay first — it sits above the VT layers
+          // and gives the click-point haptic feel.
+          wipe = buildWipe(x, y, toLight);
+          document.body.appendChild(wipe.container);
+
           usedVT = true;
-          document.documentElement.classList.add("theming");
-          const vt = document.startViewTransition(() => applyTheme(toLight));
+          document.documentElement.classList.add("theming", "theme-transitioning");
+          const vt = document.startViewTransition(() => { applyTheme(toLight); });
           vt.ready.then(() => {
             const r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+            // Animate old root: fade + slight zoom out
             document.documentElement.animate(
-              {
-                clipPath: [
-                  "circle(0px at " + x + "px " + y + "px)",
-                  "circle(" + r + "px at " + x + "px " + y + "px)",
-                ],
-              },
-              { duration: 640, easing: "cubic-bezier(.4, 0, .2, 1)", pseudoElement: "::view-transition-new(root)" }
+              { opacity: [1, 0], transform: ["scale(1)", "scale(.985)"], filter: ["none", "blur(2px)"] },
+              { duration: 520, easing: "cubic-bezier(.4, 0, .2, 1)", pseudoElement: "::view-transition-old(root)", fill: "forwards" }
+            );
+            // Animate new root: circular reveal at click point
+            document.documentElement.animate(
+              { clipPath: ["circle(0px at " + x + "px " + y + "px)", "circle(" + (r + 40) + "px at " + x + "px " + y + "px)"] },
+              { duration: 720, easing: "cubic-bezier(.22, 1, .36, 1)", pseudoElement: "::view-transition-new(root)", fill: "forwards" }
             );
           }).catch(() => {});
-          vt.finished.finally(() => document.documentElement.classList.remove("theming"));
+          vt.finished.finally(() => {
+            document.documentElement.classList.remove("theming", "theme-transitioning");
+            // fade out the wipe overlay after VT is done
+            if (wipe) {
+              wipe.container.animate({ opacity: [1, 0] }, { duration: 220, easing: "ease" }).finished.finally(() => wipe.container.remove());
+            }
+          });
         }
       } catch (err) {
         usedVT = false;
-        document.documentElement.classList.remove("theming");
+        document.documentElement.classList.remove("theming", "theme-transitioning");
+        if (wipe) try { wipe.container.remove(); } catch (_) {}
       }
-      if (!usedVT) veilReveal(x, y, toLight);
+      if (!usedVT) runWipe(x, y, toLight);
     }
 
     btn.addEventListener("click", switchTheme);
