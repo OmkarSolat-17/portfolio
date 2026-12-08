@@ -1934,3 +1934,98 @@ body[data-theme="light"] {
   .cert-card::before, .fact::before, .achv::before, .about-quote::before,
   .lc-card::before { animation: none; }
 }
+
+/* ---------- LIGHT-MODE PASTEL SURFACES (navbar, pills, buttons, chips) ----------
+   The last flat-white holdouts. Static whisper gradients only — no animation —
+   so small and moving elements stay calm and readable. Dark mode untouched. */
+
+/* navbar: faint blue -> pearl -> lavender glass */
+body[data-theme="light"] .navbar.scrolled {
+  background: linear-gradient(120deg, rgba(224, 242, 254, 0.88), rgba(240, 243, 250, 0.86) 45%, rgba(237, 233, 254, 0.88));
+  border-bottom-color: rgba(124, 58, 237, 0.14);
+  box-shadow: 0 6px 28px rgba(25, 35, 70, 0.10);
+}
+/* mobile dropdown panel only — desktop menu stays transparent */
+@media (max-width: 960px) {
+  body[data-theme="light"] .nav-menu {
+    background: linear-gradient(160deg, rgba(224, 242, 254, 0.97), rgba(240, 243, 250, 0.97) 55%, rgba(237, 233, 254, 0.97));
+  }
+}
+/* theme toggle: sunlit amber whisper instead of plain white */
+body[data-theme="light"] .theme-toggle {
+  background: linear-gradient(140deg, #fff8e8, #fdf0d3);
+  border-color: rgba(217, 119, 6, 0.28);
+}
+
+/* nav Resume -> gradient CTA (stays one line via existing nowrap) */
+body[data-theme="light"] .nav-cta {
+  background: linear-gradient(120deg, var(--cyan), var(--violet));
+  border-color: transparent;
+  color: #ffffff;
+  box-shadow: 0 6px 20px rgba(8, 145, 178, 0.30), 0 6px 20px rgba(124, 58, 237, 0.22);
+}
+body[data-theme="light"] .nav-cta:hover {
+  color: #ffffff;
+  box-shadow: 0 10px 28px rgba(8, 145, 178, 0.42), 0 10px 28px rgba(124, 58, 237, 0.32);
+}
+
+/* hero availability pill: green -> white -> cyan whisper echoing the pulse dot */
+body[data-theme="light"] .hero-badge {
+  background: linear-gradient(120deg, rgba(209, 250, 229, 0.85), rgba(255, 255, 255, 0.92) 48%, rgba(224, 242, 254, 0.85));
+  border-color: rgba(5, 150, 105, 0.28);
+  color: #3c4763;
+}
+
+/* ghost buttons (hero Resume, project links, contact actions): violet whisper */
+body[data-theme="light"] .btn-ghost {
+  background: linear-gradient(140deg, rgba(255, 255, 255, 0.95), rgba(237, 233, 254, 0.70));
+  border-color: rgba(124, 58, 237, 0.30);
+}
+
+/* social buttons: one pastel identity each (applies to hero + contact rows) */
+body[data-theme="light"] .hero-socials .soc:nth-of-type(4n+1) {
+  background: linear-gradient(140deg, #f5f2ff, #e7e1fa);
+  border-color: rgba(124, 58, 237, 0.30); color: #5b4bc4;
+}
+body[data-theme="light"] .hero-socials .soc:nth-of-type(4n+2) {
+  background: linear-gradient(140deg, #eaf4fe, #d7e8fd);
+  border-color: rgba(10, 102, 194, 0.28); color: #0a66c2;
+}
+body[data-theme="light"] .hero-socials .soc:nth-of-type(4n+3) {
+  background: linear-gradient(140deg, #fdf3e3, #fae7c9);
+  border-color: rgba(180, 83, 9, 0.28); color: #b45309;
+}
+body[data-theme="light"] .hero-socials .soc:nth-of-type(4n+4) {
+  background: linear-gradient(140deg, #e6fafd, #d0f0f9);
+  border-color: rgba(8, 145, 178, 0.30); color: #0891b2;
+}
+body[data-theme="light"] .hero-socials .soc:nth-of-type(4n+1):hover { box-shadow: 0 12px 28px rgba(124, 58, 237, 0.28); }
+body[data-theme="light"] .hero-socials .soc:nth-of-type(4n+2):hover { box-shadow: 0 12px 28px rgba(10, 102, 194, 0.28); }
+body[data-theme="light"] .hero-socials .soc:nth-of-type(4n+3):hover { box-shadow: 0 12px 28px rgba(180, 83, 9, 0.26); }
+body[data-theme="light"] .hero-socials .soc:nth-of-type(4n+4):hover { box-shadow: 0 12px 28px rgba(8, 145, 178, 0.30); }
+
+/* skills marquee pills: alternating whispers (12 pills/track, divisible by 4, so the loop stays seamless) */
+body[data-theme="light"] .marquee-track span:nth-child(4n+1) {
+  background: linear-gradient(140deg, #ecfafe, #ffffff);
+  border-color: rgba(8, 145, 178, 0.24);
+}
+body[data-theme="light"] .marquee-track span:nth-child(4n+2) {
+  background: linear-gradient(140deg, #f3eefd, #ffffff);
+  border-color: rgba(124, 58, 237, 0.24);
+}
+body[data-theme="light"] .marquee-track span:nth-child(4n+3) {
+  background: linear-gradient(140deg, #fdeef6, #ffffff);
+  border-color: rgba(219, 39, 119, 0.22);
+}
+body[data-theme="light"] .marquee-track span:nth-child(4n+4) {
+  background: linear-gradient(140deg, #e7f9f1, #ffffff);
+  border-color: rgba(5, 150, 105, 0.24);
+}
+
+/* orbit chips: whisper tint matched to each chip's accent underline.
+   Kept deliberately faint — the chips are small, moving, and overlap the
+   avatar, so a full wash would look noisy. Easy to revert to pure white. */
+body[data-theme="light"] .orb-chip:nth-of-type(4n+1) { background: linear-gradient(140deg, rgba(255, 255, 255, 0.97), rgba(207, 240, 250, 0.90)); }
+body[data-theme="light"] .orb-chip:nth-of-type(4n+2) { background: linear-gradient(140deg, rgba(255, 255, 255, 0.97), rgba(221, 214, 254, 0.90)); }
+body[data-theme="light"] .orb-chip:nth-of-type(4n+3) { background: linear-gradient(140deg, rgba(255, 255, 255, 0.97), rgba(249, 207, 232, 0.90)); }
+body[data-theme="light"] .orb-chip:nth-of-type(4n+4) { background: linear-gradient(140deg, rgba(255, 255, 255, 0.97), rgba(209, 250, 229, 0.90)); }
