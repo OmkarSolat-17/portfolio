@@ -1062,9 +1062,11 @@ body[data-theme="light"] .menu-toggle {
 
 /* ---------- CERTIFICATIONS ---------- */
 .cert-grid {
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  display: grid; grid-template-columns: repeat(3, 1fr);
   gap: 16px;
 }
+@media (max-width: 940px) { .cert-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 540px) { .cert-grid { grid-template-columns: 1fr; } }
 .cert-card {
   display: block;
   position: relative; overflow: hidden;
@@ -1102,7 +1104,6 @@ body[data-theme="light"] .menu-toggle {
   border-color: var(--cyan);
   box-shadow: 0 0 14px rgba(34, 211, 238, 0.25);
 }
-.cert-card.more { opacity: 0.75; border-style: dashed; }
 
 /* ---------- CONTACT ---------- */
 .contact { padding-bottom: 90px; }
